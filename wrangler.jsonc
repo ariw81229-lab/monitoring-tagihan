@@ -13,7 +13,7 @@
       "binding": "DB",
       "database_name": "monitoring-tagihan-db",
       // GANTI dengan Database ID dari Cloudflare (langkah 3 di README).
-      "database_id": "GANTI-DENGAN-DATABASE-ID"
+      "database_id": "5edaf7cc-e9b0-4503-a128-3cf3238d03e5"
     }
   ],
   "observability": { "enabled": true }
