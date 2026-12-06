@@ -5,7 +5,7 @@
    - Tabel database dibuat otomatis saat website pertama kali dibuka.
    ===================================================================== */
 
-const SCHEMA_VERSION = 1;
+const SCHEMA_VERSION = 2;
 const SESSION_DAYS = 7;
 const MAX_TRY = 5;        // batas salah kata sandi per username
 const MAX_TRY_IP = 30;    // batas per alamat IP
@@ -60,13 +60,17 @@ const SETTINGS_DEFAULT = {
   ttd_diperiksa_nama: '', ttd_diperiksa_jabatan: 'Kepala Keuangan',
   ttd_disetujui_nama: '', ttd_disetujui_jabatan: 'Project Manager',
   surat_kepada: 'Komite Manajemen KSO',
+  kontak_admin_nama: '',
+  kontak_admin_wa: '',
 };
+/* Pengaturan yang boleh dilihat sebelum login (halaman masuk). */
+const PUBLIC_SETTINGS = ['nama_kso', 'nama_proyek', 'nama_proyek_lengkap', 'kontak_admin_nama', 'kontak_admin_wa'];
 
 const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT)`,
   `CREATE TABLE IF NOT EXISTS pengaturan (k TEXT PRIMARY KEY, v TEXT)`,
   `CREATE TABLE IF NOT EXISTS users (id TEXT PRIMARY KEY, username TEXT NOT NULL UNIQUE, nama TEXT DEFAULT '', role TEXT NOT NULL,
-     pass TEXT NOT NULL, created_at TEXT DEFAULT (datetime('now')))`,
+     pass TEXT NOT NULL, must_change INTEGER DEFAULT 1, created_at TEXT DEFAULT (datetime('now')))`,
   `CREATE TABLE IF NOT EXISTS sessions (token TEXT PRIMARY KEY, user_id TEXT NOT NULL, expires INTEGER NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS login_attempts (k TEXT PRIMARY KEY, n INTEGER, since INTEGER)`,
   `CREATE TABLE IF NOT EXISTS rekanan (id TEXT PRIMARY KEY, kode_nasabah TEXT NOT NULL COLLATE NOCASE UNIQUE, nama_vendor TEXT NOT NULL,
@@ -102,6 +106,10 @@ const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS rkd_item (id TEXT PRIMARY KEY, rkd_id TEXT NOT NULL, sumber TEXT NOT NULL, tagihan_id TEXT, uraian TEXT DEFAULT '',
      nilai REAL DEFAULT 0, tanggal_rencana TEXT, keterangan TEXT DEFAULT '')`,
   `CREATE INDEX IF NOT EXISTS rkd_item_rkd ON rkd_item(rkd_id)`,
+];
+
+const MIGRATE = [
+  `ALTER TABLE users ADD COLUMN must_change INTEGER DEFAULT 0`,
 ];
 
 /* ---------------- utilitas ---------------- */
@@ -144,27 +152,63 @@ function randomPassword(len = 10) {
   return Array.from(crypto.getRandomValues(new Uint8Array(len)), x => abc[x % abc.length]).join('');
 }
 
+/* Header keamanan untuk semua jawaban (halaman, file, dan API). */
 const SEC_HEADERS = {
-  'strict-transport-security': 'max-age=31536000; includeSubDomains',
+  'strict-transport-security': 'max-age=63072000; includeSubDomains; preload',
   'x-content-type-options': 'nosniff',
   'x-frame-options': 'DENY',
   'referrer-policy': 'strict-origin-when-cross-origin',
-  'permissions-policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
+  'permissions-policy': 'accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(self), geolocation=(), gyroscope=(), '
+    + 'magnetometer=(), microphone=(), midi=(), payment=(), picture-in-picture=(), publickey-credentials-get=(), screen-wake-lock=(), sync-xhr=(), usb=(), xr-spatial-tracking=()',
+  'cross-origin-opener-policy': 'same-origin',
   'cross-origin-resource-policy': 'same-origin',
+  'x-permitted-cross-domain-policies': 'none',
+  'x-dns-prefetch-control': 'off',
+  'origin-agent-cluster': '?1',
 };
+/* Kebijakan isi halaman: skrip hanya boleh jalan bila membawa nonce acak dari server. */
+const csp = nonce => [
+  `default-src 'none'`,
+  `script-src 'self' 'nonce-${nonce}' https://cdn.jsdelivr.net`,
+  `style-src 'self' 'nonce-${nonce}' https://fonts.googleapis.com`,
+  `style-src-attr 'unsafe-inline'`,
+  `font-src https://fonts.gstatic.com`,
+  `img-src 'self' data:`,
+  `connect-src 'self'`,
+  `manifest-src 'self'`,
+  `form-action 'self'`,
+  `frame-ancestors 'none'`,
+  `base-uri 'none'`,
+  `object-src 'none'`,
+  `upgrade-insecure-requests`,
+].join('; ');
+async function servePage(req, env) {
+  const res = await env.ASSETS.fetch(req);
+  const type = res.headers.get('content-type') || '';
+  const r = new Response(type.includes('text/html') ? null : res.body, res);
+  for (const [k, v] of Object.entries(SEC_HEADERS)) r.headers.set(k, v);
+  if (!type.includes('text/html')) { r.headers.set('content-security-policy', "default-src 'none'; frame-ancestors 'none'"); return r; }
+  const nonce = b64(crypto.getRandomValues(new Uint8Array(18))).replace(/[+/=]/g, '');
+  const html = (await res.text()).replace(/<script>/g, `<script nonce="${nonce}">`).replace(/<style>/g, `<style nonce="${nonce}">`);
+  r.headers.set('content-security-policy', csp(nonce));
+  r.headers.set('cache-control', 'no-store');
+  r.headers.delete('content-length'); r.headers.delete('etag');
+  return new Response(html, { status: res.status, headers: r.headers });
+}
 function secure(res) {
   const r = new Response(res.body, res);
-  for (const [k, v] of Object.entries(SEC_HEADERS)) if (!r.headers.has(k)) r.headers.set(k, v);
+  for (const [k, v] of Object.entries(SEC_HEADERS)) r.headers.set(k, v);
   if ((r.headers.get('content-type') || '').includes('json')) r.headers.set('content-security-policy', "default-src 'none'; frame-ancestors 'none'");
   return r;
 }
 function json(data, status = 200, headers = {}) {
   return new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...headers } });
 }
+const SID = req => (new URL(req.url).protocol === 'https:' ? '__Host-tg_sid' : 'tg_sid');
 function getCookie(req, name) { const m = (req.headers.get('cookie') || '').match(new RegExp('(?:^|;\\s*)' + name + '=([^;]+)')); return m ? decodeURIComponent(m[1]) : ''; }
 function cookie(req, value, maxAge) {
   const sec = new URL(req.url).protocol === 'https:' ? '; Secure' : '';
-  return `tg_sid=${value}; Path=/; HttpOnly; SameSite=Lax${maxAge == null ? '' : '; Max-Age=' + maxAge}${sec}`;
+  return `${SID(req)}=${value}; Path=/; HttpOnly; SameSite=Strict${maxAge == null ? '' : '; Max-Age=' + maxAge}${sec}`;
 }
 
 /* Bersihkan satu baris sesuai kolom yang diizinkan. */
@@ -204,10 +248,11 @@ async function ensureSchema(env) {
     try { const r = await env.DB.prepare(`SELECT v FROM meta WHERE k='schema'`).first(); v = r ? parseInt(r.v, 10) : 0; } catch { v = 0; }
     if (v < SCHEMA_VERSION) {
       await env.DB.batch(SCHEMA.map(s => env.DB.prepare(s)));
+      for (const m of MIGRATE) { try { await env.DB.prepare(m).run(); } catch { /* kolom sudah ada */ } }
       await env.DB.prepare(`INSERT OR REPLACE INTO meta (k, v) VALUES ('schema', ?)`).bind(String(SCHEMA_VERSION)).run();
     }
     const u = await env.DB.prepare(`SELECT COUNT(*) AS n FROM users`).first();
-    if (!u.n) await env.DB.prepare(`INSERT INTO users (id, username, nama, role, pass) VALUES (?, 'admin', 'Super Admin', 'superadmin', ?)`)
+    if (!u.n) await env.DB.prepare(`INSERT INTO users (id, username, nama, role, pass, must_change) VALUES (?, 'admin', 'Super Admin', 'superadmin', ?, 1)`)
       .bind(uid(), await hashPassword('admin123', env)).run();
   })().catch(e => { ready = null; throw e; });
   return ready;
@@ -222,9 +267,9 @@ const posisiList = s => s.posisi_dokumen.split('\n').map(x => x.trim()).filter(B
 
 /* ---------------- sesi & hak akses ---------------- */
 async function currentUser(req, env) {
-  const tok = getCookie(req, 'tg_sid');
+  const tok = getCookie(req, SID(req));
   if (!tok) return null;
-  return await env.DB.prepare(`SELECT u.id, u.username, u.nama, u.role FROM sessions s JOIN users u ON u.id = s.user_id
+  return await env.DB.prepare(`SELECT u.id, u.username, u.nama, u.role, u.must_change FROM sessions s JOIN users u ON u.id = s.user_id
     WHERE s.token = ? AND s.expires > ?`).bind(await sha256(tok), Date.now()).first() || null;
 }
 function need(user, roles) {
@@ -624,14 +669,23 @@ async function statusRkd(env, user, id, status) {
 
 /* ---------------- pengguna ---------------- */
 const cleanUsername = s => String(s || '').trim().toLowerCase();
+const LEMAH = ['admin123', 'password', 'password1', '12345678', '123456789', 'qwerty123', 'rahasia123', 'bismillah'];
+function cekSandi(pw, username) {
+  pw = String(pw || '');
+  if (pw.length < 8) fail(400, 'Kata sandi minimal 8 karakter.');
+  if (pw.length > 128) fail(400, 'Kata sandi terlalu panjang.');
+  if (!/[a-zA-Z]/.test(pw) || !/\d/.test(pw)) fail(400, 'Kata sandi harus berisi huruf dan angka.');
+  if (username && pw.toLowerCase().includes(String(username).toLowerCase())) fail(400, 'Kata sandi tidak boleh mengandung username.');
+  if (LEMAH.includes(pw.toLowerCase())) fail(400, 'Kata sandi terlalu mudah ditebak. Gunakan yang lain.');
+}
 async function createUser(env, me, b) {
   need(me, ['superadmin']);
   const username = cleanUsername(b.username), pw = String(b.password || '');
   if (!/^[a-z0-9._-]{3,32}$/.test(username)) fail(400, 'Username 3-32 karakter: huruf kecil, angka, titik, garis bawah, atau tanda minus.');
   if (!ROLES[b.role]) fail(400, 'Peran tidak valid.');
-  if (pw.length < 8) fail(400, 'Kata sandi minimal 8 karakter.');
+  cekSandi(pw, username);
   if (await one(env, `SELECT id FROM users WHERE username=?`, username)) fail(409, 'Username sudah dipakai.');
-  await env.DB.prepare(`INSERT INTO users (id, username, nama, role, pass) VALUES (?,?,?,?,?)`)
+  await env.DB.prepare(`INSERT INTO users (id, username, nama, role, pass, must_change) VALUES (?,?,?,?,?,1)`)
     .bind(uid(), username, String(b.nama || '').slice(0, 120), b.role, await hashPassword(pw, env)).run();
   return { ok: true };
 }
@@ -652,8 +706,8 @@ async function resetUser(env, me, id) {
   need(me, ['superadmin']);
   const u = await one(env, `SELECT id, username FROM users WHERE id=?`, id);
   if (!u) fail(404, 'Pengguna tidak ditemukan.');
-  const pw = randomPassword();
-  await env.DB.batch([env.DB.prepare(`UPDATE users SET pass=? WHERE id=?`).bind(await hashPassword(pw, env), id),
+  const pw = randomPassword(12);
+  await env.DB.batch([env.DB.prepare(`UPDATE users SET pass=?, must_change=1 WHERE id=?`).bind(await hashPassword(pw, env), id),
     env.DB.prepare(`DELETE FROM sessions WHERE user_id=?`).bind(id)]);
   return { ok: true, username: u.username, password: pw };
 }
@@ -689,13 +743,15 @@ async function login(req, env) {
   if (await tooMany(env, keys)) fail(429, `Terlalu banyak percobaan masuk. Coba lagi dalam ${LOCK_MIN} menit.`);
   const u = await one(env, `SELECT * FROM users WHERE username=?`, username);
   if (!u || !(await verifyPassword(pw, u.pass))) { await noteFail(env, keys); fail(401, 'Username atau kata sandi salah.'); }
+  const mustChange = u.must_change || LEMAH.includes(pw.toLowerCase()) ? 1 : 0;
   const tok = b64(crypto.getRandomValues(new Uint8Array(32))).replace(/[+/=]/g, c => ({ '+': '-', '/': '_', '=': '' }[c]));
   const remember = body.remember !== false;
   await env.DB.batch([
     env.DB.prepare(`INSERT INTO sessions (token, user_id, expires) VALUES (?,?,?)`).bind(await sha256(tok), u.id, Date.now() + (remember ? SESSION_DAYS * 864e5 : 12 * 3600e3)),
     env.DB.prepare(`DELETE FROM login_attempts WHERE k=?`).bind('u:' + username),
+    env.DB.prepare(`UPDATE users SET must_change=? WHERE id=?`).bind(mustChange, u.id),
     env.DB.prepare(`DELETE FROM sessions WHERE expires < ?`).bind(Date.now())]);
-  return json({ ok: true, user: { id: u.id, username: u.username, nama: u.nama, role: u.role } }, 200, { 'set-cookie': cookie(req, tok, remember ? SESSION_DAYS * 86400 : null) });
+  return json({ ok: true, user: { id: u.id, username: u.username, nama: u.nama, role: u.role, must_change: mustChange } }, 200, { 'set-cookie': cookie(req, tok, remember ? SESSION_DAYS * 86400 : null) });
 }
 
 /* ---------------- router ---------------- */
@@ -712,21 +768,23 @@ async function api(req, env, url) {
   const user = await currentUser(req, env);
   const body = async () => (m === 'GET' ? {} : await req.json());
   if (p === '/api/logout' && m === 'POST') {
-    const tok = getCookie(req, 'tg_sid');
+    const tok = getCookie(req, SID(req));
     if (tok) await env.DB.prepare(`DELETE FROM sessions WHERE token=?`).bind(await sha256(tok)).run();
     return json({ ok: true }, 200, { 'set-cookie': cookie(req, '', 0) });
   }
-  if (p === '/api/me') return json({ user, settings: user ? undefined : { nama_proyek: (await getSettings(env)).nama_proyek, nama_kso: (await getSettings(env)).nama_kso } });
+  if (p === '/api/me') { const s = await getSettings(env); return json({ user, settings: Object.fromEntries(PUBLIC_SETTINGS.map(k => [k, s[k]])) }); }
   need(user);
   if (p === '/api/password' && m === 'POST') {
     const b = await body(); const u = await one(env, `SELECT pass FROM users WHERE id=?`, user.id);
     if (!(await verifyPassword(String(b.old || ''), u.pass))) fail(400, 'Kata sandi lama salah.');
-    if (String(b.new || '').length < 8) fail(400, 'Kata sandi baru minimal 8 karakter.');
-    const tok = await sha256(getCookie(req, 'tg_sid'));
-    await env.DB.batch([env.DB.prepare(`UPDATE users SET pass=? WHERE id=?`).bind(await hashPassword(String(b.new), env), user.id),
+    cekSandi(b.new, user.username);
+    if (String(b.new) === String(b.old)) fail(400, 'Kata sandi baru harus berbeda dari yang lama.');
+    const tok = await sha256(getCookie(req, SID(req)));
+    await env.DB.batch([env.DB.prepare(`UPDATE users SET pass=?, must_change=0 WHERE id=?`).bind(await hashPassword(String(b.new), env), user.id),
       env.DB.prepare(`DELETE FROM sessions WHERE user_id=? AND token<>?`).bind(user.id, tok)]);
     return json({ ok: true });
   }
+  if (user.must_change) fail(403, 'Ganti kata sandi Anda terlebih dahulu.');
   if (p === '/api/data' && m === 'GET') return json(await loadData(env, user));
   if (p === '/api/settings' && m === 'PUT') {
     need(user, ['superadmin']);
@@ -734,6 +792,7 @@ async function api(req, env, url) {
     for (const k of Object.keys(SETTINGS_DEFAULT)) if (k in b) {
       let v = String(b[k] ?? '').slice(0, k === 'posisi_dokumen' ? 3000 : 300);
       if (k === 'posisi_dokumen') { const l = v.split('\n').map(x => x.trim().slice(0, 60)).filter(Boolean); if (!l.length) fail(400, 'Isi minimal satu posisi dokumen.'); v = [...new Set(l)].join('\n'); }
+      if (k === 'kontak_admin_wa') v = v.replace(/[^\d]/g, '').replace(/^0/, '62').slice(0, 16);
       if (k === 'termin_default' || k === 'hari_akan_berakhir') v = String(Math.max(0, Math.min(365, Math.round(num(v)))));
       stm.push(env.DB.prepare(`INSERT INTO pengaturan (k, v) VALUES (?, ?) ON CONFLICT(k) DO UPDATE SET v=excluded.v`).bind(k, v));
     }
@@ -786,6 +845,7 @@ export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     if (url.pathname.startsWith('/api/')) return secure(await handleApi(req, env, url));
-    return env.ASSETS.fetch(req);
+    if (req.method !== 'GET' && req.method !== 'HEAD') return secure(new Response('Metode tidak diizinkan.', { status: 405 }));
+    return servePage(req, env);
   },
 };

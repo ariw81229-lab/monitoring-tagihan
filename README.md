@@ -6,8 +6,7 @@ Kode disimpan di **GitHub**. Setiap perubahan di GitHub otomatis ikut terbit di 
 | File | Fungsi |
 |---|---|
 | `public/index.html` | **Seluruh tampilan website dalam satu file** (login, tema warna, semua menu, cetak, Excel) |
-| `public/_headers` | Pengaman tambahan untuk browser |
-| `src/worker.js` | Server: login, hak akses, perhitungan, penyimpanan data |
+| `src/worker.js` | Server: login, hak akses, perhitungan, penyimpanan data, header keamanan |
 | `wrangler.jsonc` | Pengaturan Cloudflare (nama website, database) |
 | `package.json`, `.gitignore` | Pelengkap untuk proses unggah otomatis |
 
@@ -69,15 +68,23 @@ Semua baris diperiksa dulu. Bila ada yang salah, tidak ada data yang tersimpan d
 
 ## Tema warna
 
-Klik ikon palet di pojok kanan atas: 10 pilihan warna, warna sendiri (kode hex), mode terang/gelap/ikuti perangkat. Tema disimpan per perangkat.
+Klik ikon palet di pojok kanan atas (juga di halaman masuk): 10 pilihan warna, warna sendiri (kode hex), mode terang/gelap/ikuti perangkat. Tema disimpan per perangkat.
 
 ## Keamanan
 
-- Database hanya bisa diakses lewat server yang memeriksa hak akses setiap permintaan.
-- Kata sandi disimpan terenkripsi satu arah (PBKDF2). Sesi login memakai cookie `HttpOnly`.
+- **Header keamanan lengkap** di setiap halaman: Content-Security-Policy dengan *nonce* acak per permintaan (skrip sisipan tidak bisa jalan), HSTS (preload), X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, Cross-Origin-Opener/Resource-Policy. Cek di https://securityheaders.com.
+- Library Excel dimuat dengan *Subresource Integrity*, jadi file yang diubah pihak lain ditolak browser.
+- Database hanya bisa diakses lewat server yang memeriksa hak akses setiap permintaan. Permintaan dari situs lain ditolak.
+- Kata sandi disimpan terenkripsi satu arah (PBKDF2). Aturan sandi: minimal 8 karakter, berisi huruf dan angka, tidak mengandung username, bukan sandi umum.
+- **Wajib ganti kata sandi** saat pertama masuk, setelah direset admin, atau bila masih memakai sandi bawaan `admin123`.
+- Sesi login memakai cookie `__Host-` `HttpOnly` `Secure` `SameSite=Strict`, berlaku 7 hari (12 jam bila "Ingat saya" tidak dicentang).
 - Salah kata sandi 5 kali mengunci username selama 15 menit.
 
-Aktifkan verifikasi 2 langkah di GitHub dan Cloudflare, dan export Excel data secara berkala sebagai cadangan.
+Aktifkan verifikasi 2 langkah di GitHub dan Cloudflare, isi kontak admin di **Pengaturan** (dipakai di "Lupa kata sandi?"), dan export Excel secara berkala sebagai cadangan.
+
+## Bisa dipakai banyak perangkat
+
+Data tersimpan di server, sehingga semua pengguna di laptop maupun HP melihat data yang sama. Halaman otomatis memuat data terbaru saat dibuka kembali dan setiap 2 menit.
 
 ## Mencoba di komputer sendiri (opsional)
 

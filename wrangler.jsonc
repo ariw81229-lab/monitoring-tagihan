@@ -6,7 +6,9 @@
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    "not_found_handling": "single-page-application"
+    "not_found_handling": "single-page-application",
+    // Semua permintaan lewat server dulu agar header keamanan selalu terpasang.
+    "run_worker_first": true
   },
   "d1_databases": [
     {
