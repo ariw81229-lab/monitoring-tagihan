@@ -60,11 +60,13 @@ const SETTINGS_DEFAULT = {
   ttd_diperiksa_nama: '', ttd_diperiksa_jabatan: 'Kepala Keuangan',
   ttd_disetujui_nama: '', ttd_disetujui_jabatan: 'Project Manager',
   surat_kepada: 'Komite Manajemen KSO',
-  kontak_admin_nama: '',
-  kontak_admin_wa: '',
+  logo1: '', logo2: '', logo3: '',
+  logo1_kotak: '1', logo2_kotak: '1', logo3_kotak: '0',
+  logo_bersihkan: '1',
 };
+const LOGO_KEYS = ['logo1', 'logo2', 'logo3'];
 /* Pengaturan yang boleh dilihat sebelum login (halaman masuk). */
-const PUBLIC_SETTINGS = ['nama_kso', 'nama_proyek', 'nama_proyek_lengkap', 'kontak_admin_nama', 'kontak_admin_wa'];
+const PUBLIC_SETTINGS = ['nama_kso', 'nama_proyek', 'nama_proyek_lengkap', 'logo1', 'logo2', 'logo3', 'logo1_kotak', 'logo2_kotak', 'logo3_kotak'];
 
 const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT)`,
@@ -790,9 +792,16 @@ async function api(req, env, url) {
     need(user, ['superadmin']);
     const b = await body(), stm = [];
     for (const k of Object.keys(SETTINGS_DEFAULT)) if (k in b) {
+      if (LOGO_KEYS.includes(k)) {
+        const v = String(b[k] ?? '');
+        if (v && !/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(v)) fail(400, 'Logo harus berupa gambar PNG, JPG, atau WEBP.');
+        if (v.length > 400000) fail(400, 'Ukuran logo terlalu besar (maks. sekitar 300 KB).');
+        stm.push(env.DB.prepare(`INSERT INTO pengaturan (k, v) VALUES (?, ?) ON CONFLICT(k) DO UPDATE SET v=excluded.v`).bind(k, v));
+        continue;
+      }
       let v = String(b[k] ?? '').slice(0, k === 'posisi_dokumen' ? 3000 : 300);
+      if (/_kotak$|^logo_bersihkan$/.test(k)) v = v === '1' ? '1' : '0';
       if (k === 'posisi_dokumen') { const l = v.split('\n').map(x => x.trim().slice(0, 60)).filter(Boolean); if (!l.length) fail(400, 'Isi minimal satu posisi dokumen.'); v = [...new Set(l)].join('\n'); }
-      if (k === 'kontak_admin_wa') v = v.replace(/[^\d]/g, '').replace(/^0/, '62').slice(0, 16);
       if (k === 'termin_default' || k === 'hari_akan_berakhir') v = String(Math.max(0, Math.min(365, Math.round(num(v)))));
       stm.push(env.DB.prepare(`INSERT INTO pengaturan (k, v) VALUES (?, ?) ON CONFLICT(k) DO UPDATE SET v=excluded.v`).bind(k, v));
     }

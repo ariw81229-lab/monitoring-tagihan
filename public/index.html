@@ -134,14 +134,14 @@ textarea.inp{min-height:76px;resize:vertical}
 .tb-brand .logo svg{width:20px;height:20px}
 .tb-brand b{display:block;font-size:14px;line-height:1.15}
 .tb-brand small{display:block;font-size:11px;color:var(--muted)}
-.mainnav{display:flex;align-items:stretch;gap:2px;height:100%;margin-left:18px;flex:1;min-width:0}
+.mainnav{display:flex;align-items:stretch;justify-content:center;gap:4px;height:100%;flex:1;min-width:0}
 .mn-item{position:relative;display:flex;align-items:center}
 .mn-top{display:flex;align-items:center;gap:7px;height:40px;padding:0 13px;border-radius:10px;border:0;background:none;cursor:pointer;font-weight:600;color:var(--muted);white-space:nowrap;text-decoration:none;position:relative}
-.mn-top svg.chev{width:14px;height:14px;transition:transform .15s}
+.mn-top svg.chev{width:14px;height:14px;transition:transform .15s;margin-left:-2px;opacity:.7}
 .mn-item:hover>.mn-top,.mn-item.open>.mn-top{color:var(--text);background:var(--line2)}
 .mn-item.open>.mn-top svg.chev{transform:rotate(180deg)}
 .mn-item.active>.mn-top{color:var(--p-ink)}
-.mn-item.active>.mn-top:after{content:"";position:absolute;left:12px;right:12px;bottom:-12px;height:3px;border-radius:3px 3px 0 0;background:var(--p)}
+.mn-item.active>.mn-top:after{content:"";position:absolute;left:10px;right:10px;bottom:-12px;height:3px;border-radius:3px 3px 0 0;background:var(--p)}
 .mn-top .cnt,.mn-sub .cnt,.mnav .cnt{background:var(--p);color:#fff;border-radius:20px;font-size:10.5px;padding:1px 7px;font-weight:700;line-height:1.5}
 .mn-sub{position:absolute;top:100%;left:0;min-width:250px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px rgba(16,24,40,.16);padding:6px;display:none;z-index:60}
 .mn-sub:before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
@@ -152,7 +152,28 @@ textarea.inp{min-height:76px;resize:vertical}
 .mn-sub a:hover svg{color:var(--p)}
 .mn-sub a.on{background:var(--p-soft);color:var(--p-ink);font-weight:700;border-left-color:var(--p)}
 .mn-sub a .cnt{margin-left:auto}
-.tb-right{display:flex;align-items:center;gap:10px;margin-left:auto;flex:none}
+.tb-right{display:flex;align-items:center;gap:10px;flex:none}
+.tb-brand,.tb-right{min-width:230px}.tb-right{justify-content:flex-end}
+.brand-logos{display:flex;align-items:center;gap:6px}
+.lgo{display:inline-grid;place-items:center;height:36px;border-radius:9px}
+.lgo img{max-height:28px;max-width:90px;display:block}
+.lgo.kotak{background:#fff;padding:3px 7px;box-shadow:0 1px 3px rgba(16,24,40,.12);border:1px solid #eef0f4}
+.lg-logos .lgo{height:44px}.lg-logos .lgo img{max-height:34px;max-width:110px}
+.logo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.logo-slot{border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;gap:14px;align-items:center}
+.logo-prev{width:130px;height:84px;flex:none;border-radius:10px;display:grid;place-items:center;background:repeating-conic-gradient(var(--line2) 0 25%,var(--card) 0 50%) 0 0/14px 14px;border:1px dashed var(--line)}
+.logo-prev .lgo{height:auto}.logo-prev .lgo img{max-height:56px;max-width:110px}
+.logo-prev .lgo.kotak{padding:8px 10px;border-radius:12px}
+.logo-info{display:flex;flex-direction:column;gap:7px;min-width:0}
+.logo-info small{color:var(--muted);font-size:12px;margin-top:-5px}
+.seg.sm button{padding:5px 10px;font-size:12px}
+.logo-btns{display:flex;gap:6px;flex-wrap:wrap}
+.logo-opt{display:flex;gap:10px;align-items:flex-start;margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
+.logo-opt input{width:17px;height:17px;accent-color:var(--p);margin-top:2px}
+.logo-opt small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.doc-logos{display:flex;align-items:center;gap:10px;flex:none}
+.doc .lgo{display:block;height:auto}.doc .lgo img{height:36px;width:auto;max-width:120px;max-height:none;display:block}.doc .lgo.kotak{box-shadow:none;border:0;padding:0;background:none}
+.logo-info .seg{align-self:flex-start}
 .menu-btn{display:none}
 .user-chip{display:flex;align-items:center;gap:9px;padding:4px 10px 4px 4px;border-radius:30px;border:1px solid var(--line);cursor:pointer;background:var(--card);position:relative}
 .avatar{width:32px;height:32px;border-radius:50%;background:var(--p);color:#fff;display:grid;place-items:center;font-weight:700;font-size:12.5px}
@@ -285,7 +306,8 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
 @keyframes sp{to{transform:rotate(360deg)}}
 
 /* ---------- responsif ---------- */
-@media (max-width:1180px){.c4,.c5,.c6,.c7,.c8{grid-column:span 12}.grid4{grid-template-columns:repeat(2,1fr)}.mn-top{padding:0 9px}.tb-brand small{display:none}}
+@media (max-width:1400px){.tb-brand,.tb-right{min-width:0}.mainnav{justify-content:flex-start;margin-left:12px}}
+@media (max-width:1180px){.c4,.c5,.c6,.c7,.c8{grid-column:span 12}.grid4{grid-template-columns:repeat(2,1fr)}.mn-top{padding:0 9px}.tb-brand small{display:none}.logo-grid{grid-template-columns:1fr}}
 @media (max-width:1020px){
   .mainnav{display:none}
   .menu-btn{display:grid}
@@ -317,6 +339,9 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
   .content{padding:14px 12px 90px}
   .topbar-in{padding:0 12px;gap:10px}
   .tb-brand b{font-size:13.5px}
+  .tb-brand .brand-logos:not(.hidden)+.brand-name{display:none}
+  .lgo img{max-width:70px}
+  .logo-slot{flex-direction:column;align-items:stretch}.logo-prev{width:100%}
   .user-chip{padding:3px}
   .user-chip .nm,.user-chip .rl{display:none}
   .page-head h1{font-size:19px}
@@ -418,7 +443,8 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
 <section id="login" class="hidden">
   <div class="lg-bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
   <header class="lg-top">
-    <div class="logo" data-ico="receipt" style="background:var(--p);color:#fff;width:40px;height:40px;border-radius:12px;display:grid;place-items:center"></div>
+    <div class="logo brand-icon" data-ico="receipt" style="background:var(--p);color:#fff;width:40px;height:40px;border-radius:12px;display:grid;place-items:center"></div>
+    <div class="brand-logos lg-logos hidden"></div>
     <div class="brand-txt"><b>Monitoring Tagihan</b><small id="lg-kso">KSO</small></div>
     <span class="sp"></span>
     <button class="icon-btn" id="lg-theme" type="button" title="Tema warna" aria-label="Tema warna"><span data-ico="palette"></span></button>
@@ -454,7 +480,7 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
   <header class="topbar">
     <div class="topbar-in">
       <button class="icon-btn menu-btn" id="menu-btn" aria-label="Buka menu" aria-expanded="false"><span data-ico="menu"></span></button>
-      <a class="tb-brand" data-nav="dashboard" href="#dashboard"><div class="logo" data-ico="receipt" style="display:grid;place-items:center"></div><div><b>Monitoring Tagihan</b><small id="sb-proyek"></small></div></a>
+      <a class="tb-brand" data-nav="dashboard" href="#dashboard"><div class="logo brand-icon" data-ico="receipt" style="display:grid;place-items:center"></div><div class="brand-logos hidden"></div><div class="brand-name"><b>Monitoring Tagihan</b><small id="sb-proyek"></small></div></a>
       <nav class="mainnav" id="nav" aria-label="Menu utama"></nav>
       <div class="tb-right">
         <button class="icon-btn" id="theme-btn" title="Tema warna" aria-label="Tema warna"><span data-ico="palette"></span></button>
@@ -577,6 +603,15 @@ function terbilang(n) {
   };
   const t = f(n).replace(/\s+/g, ' ').trim();
   return t ? t.charAt(0).toUpperCase() + t.slice(1) : 'Nol';
+}
+/* Tampilkan logo (maks. 3) di menu atas & halaman login. */
+function logosHtml(s, cls = '') {
+  return [1, 2, 3].map(n => s['logo' + n] ? `<span class="lgo ${cls} ${s[`logo${n}_kotak`] === '1' ? 'kotak' : ''}"><img src="${esc(s['logo' + n])}" alt=""></span>` : '').join('');
+}
+function paintLogos(s) {
+  const h = logosHtml(s);
+  $$('.brand-logos').forEach(el => { el.innerHTML = h; el.classList.toggle('hidden', !h); });
+  $$('.brand-icon').forEach(el => el.classList.toggle('hidden', !!h));
 }
 const NONCE = () => document.querySelector('script[nonce]')?.nonce || '';
 const store = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { } } };
@@ -889,6 +924,7 @@ async function startApp() {
   buildIndex();
   const s = S.d.settings;
   $('#sb-proyek').textContent = `${s.nama_proyek} · ${s.nama_kso}`;
+  paintLogos(s);
   $('#u-av').textContent = (S.user.nama || S.user.username).split(/\s+/).map(x => x[0]).slice(0, 2).join('').toUpperCase();
   $('#u-nm').textContent = S.user.nama || S.user.username;
   $('#u-rl').textContent = ROLE_NAMA[S.user.role] || S.user.role;
@@ -908,7 +944,7 @@ function go(page, replace) {
 }
 window.addEventListener('popstate', () => { const h = location.hash.slice(1); if (S.user && PAGE_TITLE[h]) { S.page = h; S.sel.clear(); render(); } });
 function render() {
-  renderNav();
+  renderNav(); paintLogos(S.d.settings);
   document.title = `${PAGE_TITLE[S.page]} — Monitoring Tagihan`;
   const fn = PAGES[S.page] || PAGES.dashboard;
   const keep = document.activeElement?.id;
@@ -942,9 +978,7 @@ $('#theme-btn').onclick = themeDialog;
 $('#lg-theme').onclick = themeDialog;
 $('#lg-eye').onclick = () => { const p = $('#lg-p'), show = p.type === 'password'; p.type = show ? 'text' : 'password'; $('#lg-eye').innerHTML = ico(show ? 'eyeoff' : 'eye'); $('#lg-eye').setAttribute('aria-label', show ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'); };
 $('#lg-forgot').onclick = () => {
-  const s = S.pub || {}, wa = s.kontak_admin_wa, nm = s.kontak_admin_nama || 'Super Admin';
-  const u = $('#lg-u').value.trim();
-  const text = encodeURIComponent(`Halo ${nm}, saya lupa kata sandi Monitoring Tagihan${u ? ` (username: ${u})` : ''}. Mohon bantu atur ulang. Terima kasih.`);
+  const nm = 'Super Admin';
   modal({
     title: 'Lupa kata sandi?', body: `
     <div style="display:flex;gap:14px;align-items:flex-start;margin-bottom:14px"><div class="lg-ic" style="width:46px;height:46px;border-radius:14px;background:var(--p-soft);color:var(--p);display:grid;place-items:center;flex:none">${ico('key')}</div>
@@ -954,8 +988,8 @@ $('#lg-forgot').onclick = () => {
       <li>Admin membuka <b>Administrasi → Kelola Pengguna</b>, lalu klik <b>Atur ulang kata sandi</b>.</li>
       <li>Masuk dengan kata sandi sementara dari admin. Anda akan langsung diminta membuat kata sandi baru.</li>
     </ol>
-    ${wa ? '' : '<div class="note">Kontak admin belum diisi. Super Admin dapat mengisinya di menu Pengaturan.</div>'}`,
-    foot: `<button class="btn" data-close>Tutup</button>${wa ? `<a class="btn pri" href="https://wa.me/${esc(wa)}?text=${text}" target="_blank" rel="noopener noreferrer">${ico('wa')}Hubungi via WhatsApp</a>` : ''}`,
+`,
+    foot: `<button class="btn pri" data-close>Mengerti</button>`,
   });
 };
 /* Wajib ganti kata sandi (akun baru, setelah reset, atau masih memakai sandi bawaan). */
@@ -2008,9 +2042,7 @@ PAGES.pengaturan = () => {
   <div class="card c6"><div class="card-h"><h3>Identitas proyek</h3></div><div class="card-b">
     ${F('nama_kso', 'Nama KSO / Perusahaan')}${F('nama_proyek', 'Nama Proyek (singkat)')}
     <div class="fld"><label>Nama Proyek Lengkap</label><textarea class="inp" name="nama_proyek_lengkap">${esc(s.nama_proyek_lengkap)}</textarea></div>
-    ${F('kota', 'Kota (untuk tanggal surat)')}${F('surat_kepada', 'Tujuan surat permohonan', 'Mis. Komite Manajemen KSO')}
-    <div class="sec-title">Kontak admin (tampil di "Lupa kata sandi?")</div>
-    <div class="grid2">${F('kontak_admin_nama', 'Nama admin', 'Mis. Gio (Keuangan)')}${F('kontak_admin_wa', 'Nomor WhatsApp admin', 'Mis. 0812xxxxxxx')}</div></div></div>
+    ${F('kota', 'Kota (untuk tanggal surat)')}${F('surat_kepada', 'Tujuan surat permohonan', 'Mis. Komite Manajemen KSO')}</div></div>
   <div class="card c6"><div class="card-h"><h3>Penandatangan dokumen cetak</h3></div><div class="card-b"><div class="grid2">
     ${F('ttd_dibuat_nama', 'Dibuat oleh — nama')}${F('ttd_dibuat_jabatan', 'Dibuat oleh — jabatan')}
     ${F('ttd_diperiksa_nama', 'Diperiksa oleh — nama')}${F('ttd_diperiksa_jabatan', 'Diperiksa oleh — jabatan')}
@@ -2022,8 +2054,69 @@ PAGES.pengaturan = () => {
     <div class="fld"><label>Term of payment bawaan (hari)</label><input class="inp" type="number" min="0" name="termin_default" value="${esc(s.termin_default)}"></div>
     <div class="fld"><label>Jaminan "Akan Berakhir" bila sisa hari ≤</label><input class="inp" type="number" min="0" name="hari_akan_berakhir" value="${esc(s.hari_akan_berakhir)}"></div>
     </div></div>
-  <div class="c12" style="display:flex;justify-content:flex-end"><button type="button" class="btn pri" data-act="set-save">${ico('check')}Simpan Pengaturan</button></div></form>`;
+  <div class="c12" style="display:flex;justify-content:flex-end"><button type="button" class="btn pri" data-act="set-save">${ico('check')}Simpan Pengaturan</button></div></form>
+  ${logoCard()}`;
 };
+/* ---------- Logo (3 buah) ---------- */
+const LOGO_NAMA = ['Logo 1', 'Logo 2', 'Logo 3'];
+function logoCard() {
+  const s = S.d.settings;
+  return `<div class="card" style="margin-top:16px"><div class="card-h" style="display:block"><h3>Logo</h3><div style="color:var(--muted);font-size:12.5px;margin-top:2px">Logo tampil di halaman login, menu atas, dan dokumen cetak/PDF. Pilih tampilan dengan atau tanpa kotak putih.</div></div>
+  <div class="card-b"><div class="logo-grid">${[1, 2, 3].map(n => {
+    const v = s['logo' + n], box = s[`logo${n}_kotak`] === '1';
+    return `<div class="logo-slot">
+      <div class="logo-prev">${v ? `<span class="lgo ${box ? 'kotak' : ''}"><img src="${esc(v)}" alt="${LOGO_NAMA[n - 1]}"></span>` : '<span class="muted" style="color:var(--muted);font-weight:600">Belum ada</span>'}</div>
+      <div class="logo-info"><b>${LOGO_NAMA[n - 1]}</b><small>${v ? 'Sudah diunggah' : 'Belum diunggah'}</small>
+        <div class="seg sm">${[['0', 'Tanpa kotak'], ['1', 'Kotak putih']].map(([k, l]) => `<button type="button" class="${(box ? '1' : '0') === k ? 'on' : ''}" data-act="logo-kotak" data-id="${n}:${k}">${l}</button>`).join('')}</div>
+        <div class="logo-btns"><button type="button" class="btn sm" data-act="logo-up" data-id="${n}">${ico('upload')}Unggah</button>
+        ${v ? `<button type="button" class="btn sm" data-act="logo-bg" data-id="${n}">Hapus latar</button><button type="button" class="btn sm danger" data-act="logo-del" data-id="${n}">Hapus</button>` : ''}</div></div></div>`;
+  }).join('')}</div>
+  <label class="logo-opt"><input type="checkbox" data-act="logo-opt" ${s.logo_bersihkan !== '0' ? 'checked' : ''}><span><b>Bersihkan latar putih bawaan gambar saat unggah</b><small>Untuk file logo (mis. JPG) yang sudah berlatar putih. Kotak putih tampilan diatur dengan pilihan di atas.</small></span></label>
+  </div></div>`;
+}
+const saveSettings = async patch => { await api('/api/settings', { method: 'PUT', body: patch }); await reload(); };
+/* Proses gambar di perangkat: perkecil, buang latar putih (opsional), rapikan tepi kosong. */
+function prosesLogo(src, bersihkan) {
+  return new Promise((ok, no) => {
+    const img = new Image();
+    img.onload = () => {
+      const max = 480, k = Math.min(1, max / Math.max(img.width, img.height));
+      const w = Math.max(1, Math.round(img.width * k)), h = Math.max(1, Math.round(img.height * k));
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const x = c.getContext('2d'); x.drawImage(img, 0, 0, w, h);
+      const d = x.getImageData(0, 0, w, h), p = d.data;
+      if (bersihkan) for (let i = 0; i < p.length; i += 4) {
+        const m = Math.min(p[i], p[i + 1], p[i + 2]);
+        if (m >= 245) p[i + 3] = 0; else if (m >= 215) p[i + 3] = Math.round(p[i + 3] * (245 - m) / 30);
+      }
+      let t = h, b = -1, l = w, r = -1;
+      for (let yy = 0; yy < h; yy++) for (let xx = 0; xx < w; xx++) if (p[(yy * w + xx) * 4 + 3] > 8) { if (yy < t) t = yy; if (yy > b) b = yy; if (xx < l) l = xx; if (xx > r) r = xx; }
+      if (b < 0) return no(new Error('Gambar menjadi kosong setelah latar dibersihkan. Coba tanpa membersihkan latar.'));
+      x.putImageData(d, 0, 0);
+      const c2 = document.createElement('canvas'); c2.width = r - l + 1; c2.height = b - t + 1;
+      c2.getContext('2d').drawImage(c, l, t, c2.width, c2.height, 0, 0, c2.width, c2.height);
+      let out = c2.toDataURL('image/png');
+      if (out.length > 380000) out = c2.toDataURL('image/webp', 0.9);
+      if (out.length > 380000) return no(new Error('Logo terlalu detail/besar. Gunakan gambar yang lebih sederhana.'));
+      ok(out);
+    };
+    img.onerror = () => no(new Error('File bukan gambar yang bisa dibaca. Gunakan PNG, JPG, atau WEBP.'));
+    img.src = src;
+  });
+}
+ACTIONS['logo-up'] = async (n, btn) => {
+  const f = await pickFile('image/png,image/jpeg,image/webp'); if (!f) return;
+  if (f.size > 5 * 1048576) return toast('Ukuran file maksimal 5 MB.', true);
+  if (!/^image\/(png|jpeg|webp)$/.test(f.type)) return toast('Gunakan file PNG, JPG, atau WEBP.', true);
+  await busy(btn, async () => {
+    const url = await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => no(new Error('File tidak dapat dibaca.')); r.readAsDataURL(f); });
+    const out = await prosesLogo(url, S.d.settings.logo_bersihkan !== '0'); await saveSettings({ ['logo' + n]: out }); toast(`${LOGO_NAMA[n - 1]} diunggah.`);
+  });
+};
+ACTIONS['logo-bg'] = (n, btn) => busy(btn, async () => { await saveSettings({ ['logo' + n]: await prosesLogo(S.d.settings['logo' + n], true) }); toast('Latar putih dibersihkan.'); });
+ACTIONS['logo-del'] = async n => { if (!await confirmBox(`Hapus ${LOGO_NAMA[n - 1]}?`, { ok: 'Ya, hapus', danger: true })) return; try { await saveSettings({ ['logo' + n]: '' }); toast('Logo dihapus.'); } catch (e) { toast(e.message, true); } };
+ACTIONS['logo-kotak'] = async v => { const [n, k] = v.split(':'); try { await saveSettings({ [`logo${n}_kotak`]: k }); } catch (e) { toast(e.message, true); } };
+ACTIONS['logo-opt'] = async (_, el) => { try { await saveSettings({ logo_bersihkan: el.checked ? '1' : '0' }); } catch (e) { toast(e.message, true); } };
 ACTIONS['set-save'] = (_, b) => busy(b, async () => { await api('/api/settings', { method: 'PUT', body: readForm($('#set-f')) }); toast('Pengaturan disimpan.'); await reload(); });
 
 /* ================= CETAK ================= */
@@ -2045,7 +2138,7 @@ function printPreview(title, pages, landscape = false) {
   };
 }
 const set = () => S.d.settings;
-const docHeader = (judul, kanan = '') => `<div class="hdr"><div><b>${esc(set().nama_kso)}</b><div>${esc(set().nama_proyek)}</div><div class="small">${esc(set().nama_proyek_lengkap)}</div></div><div style="text-align:right">${kanan}</div></div>${judul ? `<h2>${esc(judul)}</h2>` : ''}`;
+const docHeader = (judul, kanan = '') => `<div class="hdr"><div style="display:flex;gap:14px;align-items:center">${logosHtml(set()) ? `<span class="doc-logos">${logosHtml(set())}</span>` : ''}<div><b>${esc(set().nama_kso)}</b><div>${esc(set().nama_proyek)}</div><div class="small">${esc(set().nama_proyek_lengkap)}</div></div></div><div style="text-align:right">${kanan}</div></div>${judul ? `<h2>${esc(judul)}</h2>` : ''}`;
 const ttd = (cols) => `<div class="ttd">${cols.map(([l, n, j]) => `<div><span>${esc(l)}</span><span><u>${esc(n || '(......................................)')}</u><br>${esc(j || '')}</span></div>`).join('')}</div>`;
 const ttdStandar = () => { const s = set(); return ttd([['Dibuat oleh,', s.ttd_dibuat_nama, s.ttd_dibuat_jabatan], ['Diperiksa oleh,', s.ttd_diperiksa_nama, s.ttd_diperiksa_jabatan], ['Disetujui oleh,', s.ttd_disetujui_nama, s.ttd_disetujui_jabatan]]); };
 const m2 = (v, cur) => fmtN(v, cur === 'USD' ? 2 : 0);
@@ -2178,7 +2271,7 @@ function cetakRkd(id, cur) {
   $('#lg-year').textContent = new Date().getFullYear();
   try {
     const r = await api('/api/me');
-    S.pub = r.settings || {};
+    S.pub = r.settings || {}; paintLogos(S.pub);
     if (r.settings) { $('#lg-kso').textContent = `${r.settings.nama_kso} · ${r.settings.nama_proyek}`; $('#lg-proyek-pill').textContent = r.settings.nama_proyek; $('#lg-foot-txt').textContent = `${r.settings.nama_kso} · ${r.settings.nama_proyek_lengkap || r.settings.nama_proyek}`; }
     if (r.user) { S.user = r.user; if (r.user.must_change) { showLogin(); forcePassword(); } else await startApp(); } else showLogin();
   } catch (e) {
