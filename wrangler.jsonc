@@ -1,0 +1,20 @@
+{
+  // Nama website. Alamatnya nanti: https://<name>.<akun-anda>.workers.dev
+  "name": "monitoring-tagihan",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "monitoring-tagihan-db",
+      // GANTI dengan Database ID dari Cloudflare (langkah 3 di README).
+      "database_id": "GANTI-DENGAN-DATABASE-ID"
+    }
+  ],
+  "observability": { "enabled": true }
+}
