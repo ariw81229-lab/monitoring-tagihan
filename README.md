@@ -6,6 +6,7 @@ Kode disimpan di **GitHub**. Setiap perubahan di GitHub otomatis ikut terbit di 
 | File | Fungsi |
 |---|---|
 | `public/index.html` | **Seluruh tampilan website dalam satu file** (login, tema warna, semua menu, cetak, Excel) |
+| `public/login-bg.jpg`, `public/login-bg-m.jpg` | Foto latar halaman login (laptop & HP) |
 | `src/worker.js` | Server: login, hak akses, perhitungan, penyimpanan data, header keamanan |
 | `wrangler.jsonc` | Pengaturan Cloudflare (nama website, database) |
 | `package.json`, `.gitignore` | Pelengkap untuk proses unggah otomatis |
@@ -68,7 +69,7 @@ Semua baris diperiksa dulu. Bila ada yang salah, tidak ada data yang tersimpan d
 
 ## Tema warna
 
-Klik ikon palet di pojok kanan atas (juga di halaman masuk): 10 pilihan warna, warna sendiri (kode hex), mode terang/gelap/ikuti perangkat. Tema disimpan per perangkat.
+Klik ikon palet di pojok kanan atas (juga di halaman masuk): 24 warna tunggal, 16 kombinasi dua warna, atau buat sendiri (warna utama + aksen), mode terang/gelap/ikuti perangkat. Tema disimpan per perangkat.
 
 ## Keamanan
 
