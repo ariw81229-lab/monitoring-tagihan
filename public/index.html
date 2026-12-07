@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<meta name="theme-color" content="#4f46e5" />
+<meta name="theme-color" content="#1672e8" />
 <title>Monitoring Tagihan Rekanan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -11,7 +11,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Cpath d='M20 16h24v32l-6-4-6 4-6-4-6 4z' fill='white'/%3E%3Cpath d='M26 26h12M26 33h12' stroke='%234f46e5' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
 <style>
 :root{
-  --p:#4f46e5;
+  --p:#1672e8;
   --bg:#f4f5f9; --card:#ffffff; --line:#e6e8ef; --line2:#f0f1f6; --text:#1b1f2a; --muted:#6b7282; --muted2:#9aa1b0;
   --ok:#059669; --warn:#d97706; --bad:#dc2626; --info:#0284c7;
   --p-soft:color-mix(in srgb,var(--p) 11%,var(--card));
@@ -224,6 +224,7 @@ textarea.inp{min-height:76px;resize:vertical}
 .mini div{background:var(--line2);border-radius:10px;padding:10px 12px}
 .mini small{display:block;color:var(--muted);font-size:11.5px;font-weight:600}
 .mini b{display:block;font-size:15px;margin-top:2px;font-variant-numeric:tabular-nums}
+.mini .progress{padding:0;border-radius:6px;background:color-mix(in srgb,var(--text) 10%,transparent)}
 .progress{height:8px;background:var(--line2);border-radius:6px;overflow:hidden;margin-top:6px}
 .progress i{display:block;height:100%;background:var(--p)}
 
@@ -333,6 +334,88 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
 .loading{display:grid;place-items:center;min-height:60vh;color:var(--muted)}
 .spin{width:30px;height:30px;border:3px solid var(--line);border-top-color:var(--p);border-radius:50%;animation:sp 0.8s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
+
+
+/* ---------- gaya KSO Project Finance ---------- */
+.dash-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.dash-head .crumb{font-size:12.5px;color:var(--muted);margin-bottom:4px}
+.dash-head h1{margin:0 0 4px;font-size:23px;font-weight:800;letter-spacing:-.02em;color:var(--p-ink)}
+.dash-head p{margin:0;color:var(--muted);max-width:620px}
+.dash-filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.dash-filters select.inp{width:auto;min-height:40px;font-size:13px;max-width:230px}
+.period{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 6px 0 12px;min-height:40px;color:var(--muted);font-size:13px;cursor:pointer}
+.period svg{width:16px;height:16px;color:var(--p)}
+.period select{border:0;background:none;font-weight:700;color:var(--text);padding:8px 4px;outline:none;cursor:pointer}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:16px}
+.metric{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--p);border-radius:12px;padding:16px 17px;box-shadow:var(--shadow);min-width:0}
+.metric.orange{border-left-color:#f59e0b}.metric.green{border-left-color:#16b981}.metric.red{border-left-color:#ef4444}
+.m-lbl{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;color:var(--muted);font-weight:600;font-size:13px}
+.m-ico{width:34px;height:34px;border-radius:10px;background:var(--p-soft);color:var(--p);display:grid;place-items:center;flex:none}
+.metric.orange .m-ico{background:color-mix(in srgb,#f59e0b 14%,var(--card));color:#f59e0b}
+.metric.green .m-ico{background:color-mix(in srgb,#16b981 14%,var(--card));color:#16b981}
+.metric.red .m-ico{background:color-mix(in srgb,#ef4444 12%,var(--card));color:#ef4444}
+.metric h2{font-size:21px;margin:10px 0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.metric small{color:var(--muted);font-size:12px}
+.mid3{display:grid;grid-template-columns:1.6fr 1fr .75fr;gap:14px;margin-bottom:16px}
+.panel{padding:16px 17px;min-width:0}
+.p-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.p-h h3{margin:0;font-size:15px;display:flex;align-items:center;gap:8px}
+.p-h h3 svg{color:var(--p)}
+.lgd{display:flex;gap:14px;color:var(--muted);font-size:12px}
+.lgd i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.gchart{height:200px;display:flex;align-items:flex-end;justify-content:space-around;gap:6px;border-bottom:1px solid var(--line);padding:16px 4px 0;margin-bottom:26px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 45px,var(--line2) 46px)}
+.gm{display:flex;flex-direction:column;align-items:center;height:100%;flex:1;position:relative}
+.gb{display:flex;align-items:flex-end;gap:5px;height:100%}
+.gb i{width:18px;border-radius:5px 5px 0 0;background:linear-gradient(color-mix(in srgb,var(--p) 80%,#fff),var(--p));position:relative;min-height:2px}
+.gb i.pay{background:linear-gradient(#39d3a0,#0eaf7c)}
+.gb em{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-style:normal;font-size:9.5px;font-weight:700;color:var(--muted);white-space:nowrap;padding-bottom:2px}
+.gb i.pay em{display:none}
+.gm>span{position:absolute;bottom:-22px;font-size:11px;color:var(--muted);white-space:nowrap}
+.quick{display:grid;gap:8px}
+.quick button{display:flex;align-items:center;gap:9px;border:1px solid var(--line);background:color-mix(in srgb,var(--p) 5%,var(--card));color:var(--p-ink);padding:10px 12px;border-radius:9px;text-align:left;cursor:pointer;font-weight:600}
+.quick button svg{width:17px;height:17px}
+.quick button:hover{background:var(--p-soft);border-color:var(--p)}
+.steps{display:flex;align-items:stretch;justify-content:space-between;gap:6px}
+.step{display:flex;align-items:center;gap:10px;min-width:0;flex:1;border:1px solid transparent;background:none;border-radius:12px;padding:8px 10px;cursor:pointer;text-align:left;color:var(--text)}
+.step:hover{background:var(--p-soft);border-color:var(--p-soft2)}
+.step .num{width:32px;height:32px;border-radius:50%;background:var(--p-soft);color:var(--p);display:grid;place-items:center;font-weight:800;flex:none}
+.step b{display:block;font-size:12.5px}
+.step small{display:block;color:var(--muted);font-size:11px}
+.step em{display:block;font-style:normal;font-size:11.5px;font-weight:700;color:var(--p-ink);margin-top:2px}
+.steps .arrow{display:grid;place-items:center;color:color-mix(in srgb,var(--p) 55%,var(--muted))}
+.detail{color:var(--p-ink);font-weight:700;text-decoration:none}
+.detail:hover{text-decoration:underline}
+.jrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line2)}
+.jrow small{display:block;color:var(--muted);font-size:11.5px}
+.notif-wrap{position:relative}
+.notif-dot{position:absolute;top:-4px;right:-4px;background:#ef4444;color:#fff;border-radius:20px;font-size:10.5px;font-weight:800;min-width:18px;height:18px;display:grid;place-items:center;padding:0 5px;border:2px solid var(--card);pointer-events:none}
+.notif-dd{width:330px;padding:6px;right:-60px}
+.notif-dd .nd-h{padding:8px 10px 10px;border-bottom:1px solid var(--line2);margin-bottom:4px}
+.notif-dd .nd-h small{display:block;color:var(--muted);font-size:12px}
+.notif-dd button{align-items:flex-start;white-space:normal}
+.notif-dd button small{display:block;color:var(--muted);font-size:12px;font-weight:500}
+.nd-ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none;background:var(--line2)}
+.nd-ic svg{width:16px;height:16px}
+.nd-ic.bad{background:color-mix(in srgb,#ef4444 12%,var(--card));color:#ef4444}.nd-ic.warn{background:color-mix(in srgb,#f59e0b 14%,var(--card));color:#d97706}.nd-ic.info{background:var(--p-soft);color:var(--p)}
+.nd-empty{display:flex;gap:10px;align-items:center;padding:14px 10px;color:var(--muted)}
+.nd-empty svg{color:#16b981}
+.dokbar{height:7px;background:var(--line2);border-radius:5px;overflow:hidden;margin-bottom:3px}
+.dokbar i{display:block;height:100%}
+.doklist{display:grid;gap:4px}
+.dokrow{padding:9px 10px;border:1px solid var(--line);border-radius:10px;gap:10px}
+.dokrow span:nth-child(2){flex:1}
+.dokrow:has(input:checked){background:var(--p-soft);border-color:var(--p-soft2)}
+@media (max-width:1180px){.mid3{grid-template-columns:1fr 1fr}.mid3>section:last-child{grid-column:1/-1}.quick{grid-template-columns:repeat(3,1fr)}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.steps{flex-direction:column}.steps .arrow{transform:rotate(90deg);margin-left:14px;height:16px}}
+@media (max-width:700px){
+  .dash-head h1{font-size:19px}.dash-head p{font-size:13px}
+  .dash-filters{width:100%}.dash-filters>*{flex:1 1 45%;max-width:none!important}.period{flex-basis:100%}
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .metric{padding:12px}.metric h2{font-size:15px}.m-ico{width:28px;height:28px}.m-ico svg{width:15px;height:15px}.m-lbl{font-size:11.5px}.metric small{font-size:11px}
+  .mid3{grid-template-columns:1fr}.quick{grid-template-columns:1fr 1fr}
+  .gb i{width:12px}.gb em{display:none}
+  .notif-dd{position:fixed;left:8px;right:8px;top:70px;width:auto}
+}
 
 /* ---------- responsif ---------- */
 @media (max-width:1400px){.tb-brand,.tb-right{min-width:0}.mainnav{justify-content:flex-start;margin-left:12px}}
@@ -520,6 +603,7 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
       <a class="tb-brand" data-nav="dashboard" href="#dashboard"><div class="logo brand-icon" data-ico="receipt" style="display:grid;place-items:center"></div><div class="brand-logos hidden"></div><div class="brand-name"><b>Monitoring Tagihan</b><small id="sb-proyek"></small></div></a>
       <nav class="mainnav" id="nav" aria-label="Menu utama"></nav>
       <div class="tb-right">
+        <div class="notif-wrap"><button class="icon-btn" id="notif-btn" title="Notifikasi" aria-label="Notifikasi"><span data-ico="bell"></span></button><span class="notif-dot hidden" id="notif-cnt"></span><div class="dd notif-dd hidden" id="notif-dd"></div></div>
         <button class="icon-btn" id="theme-btn" title="Tema warna" aria-label="Tema warna"><span data-ico="palette"></span></button>
         <div class="user-chip" id="user-chip" tabindex="0">
           <div class="avatar" id="u-av"></div>
@@ -588,6 +672,11 @@ const ICONS = {
   user: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
   chev: '<path d="m6 9 6 6 6-6"/>',
+  bell: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>',
+  clipcheck: '<path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="m9 14 2 2 4-4"/>',
+  cash: '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/>',
+  bolt: '<path d="M13 2 3 14h9l-1 8 10-12h-9z"/>',
+  flow: '<circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M7 6h10M6 8l5 8M18 8l-5 8"/>',
   filter: '<path d="M22 3H2l8 9.46V19l4 2v-8.54z"/>',
   columns: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18"/>',
   eyeoff: '<path d="M17.9 17.9A10 10 0 0 1 12 20c-7 0-11-8-11-8a18 18 0 0 1 5.1-5.9M9.9 4.2A9 9 0 0 1 12 4c7 0 11 8 11 8a18 18 0 0 1-2.2 3.2M14.1 14.1a3 3 0 1 1-4.2-4.2M1 1l22 22"/>',
@@ -657,14 +746,14 @@ const store = { get(k, d) { try { const v = localStorage.getItem(k); return v ==
 
 /* ---------------- tema warna ---------------- */
 const THEMES = [
-  { id: 'indigo', nama: 'Indigo', c: '#4f46e5' }, { id: 'biru', nama: 'Biru Korporat', c: '#0b5cad' },
+  { id: 'kso', nama: 'Biru KSO', c: '#1672e8' }, { id: 'indigo', nama: 'Indigo', c: '#4f46e5' }, { id: 'biru', nama: 'Biru Korporat', c: '#0b5cad' },
   { id: 'sky', nama: 'Langit', c: '#0284c7' }, { id: 'teal', nama: 'Teal', c: '#0d9488' },
   { id: 'emerald', nama: 'Zamrud', c: '#059669' }, { id: 'amber', nama: 'Amber', c: '#d97706' },
   { id: 'rose', nama: 'Mawar', c: '#e11d48' }, { id: 'marun', nama: 'Merah Marun', c: '#8c1d2f' },
   { id: 'violet', nama: 'Ungu', c: '#7c3aed' }, { id: 'grey', nama: 'Industrial Grey', c: '#475569' },
 ];
 function applyTheme() {
-  const t = store.get('tg_theme', { color: '#4f46e5', mode: 'light' });
+  const t = store.get('tg_theme', { color: '#1672e8', mode: 'light' });
   const root = document.documentElement;
   root.style.setProperty('--p', t.color);
   const dark = t.mode === 'dark' || (t.mode === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
@@ -672,10 +761,10 @@ function applyTheme() {
   $('meta[name=theme-color]').content = t.color;
   return t;
 }
-function setTheme(patch) { store.set('tg_theme', { ...store.get('tg_theme', { color: '#4f46e5', mode: 'light' }), ...patch }); applyTheme(); }
+function setTheme(patch) { store.set('tg_theme', { ...store.get('tg_theme', { color: '#1672e8', mode: 'light' }), ...patch }); applyTheme(); }
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', applyTheme);
 function themeDialog() {
-  const t = store.get('tg_theme', { color: '#4f46e5', mode: 'light' });
+  const t = store.get('tg_theme', { color: '#1672e8', mode: 'light' });
   const m = modal({
     title: 'Tema warna', body: `
     <div class="sec-title">Pilih warna</div>
@@ -699,7 +788,7 @@ function themeDialog() {
 }
 function renderLoginThemes() {
   const box = $('#lg-themes'); if (!box) return; // (tema di halaman masuk kini cukup lewat ikon)
-  const cur = store.get('tg_theme', { color: '#4f46e5' }).color.toLowerCase();
+  const cur = store.get('tg_theme', { color: '#1672e8' }).color.toLowerCase();
   box.innerHTML = '<span>Tema:</span>' + THEMES.slice(0, 8).map(x => `<button type="button" title="${x.nama}" class="${x.c === cur ? 'on' : ''}" style="background:${x.c}" data-c="${x.c}"></button>`).join('') +
     `<button type="button" title="Pilihan lain" style="background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red)" data-more="1"></button>`;
   $$('button', box).forEach(b => b.onclick = () => b.dataset.more ? themeDialog() : (setTheme({ color: b.dataset.c }), renderLoginThemes()));
@@ -913,8 +1002,8 @@ $('#login-form').addEventListener('submit', async e => {
 /* Menu atas: grup dengan submenu yang terbuka saat kursor diarahkan. */
 const NAV = [
   { g: 'Dashboard', i: 'home', items: [['dashboard', 'Dashboard Tagihan', 'home']] },
-  { g: 'Tagihan', i: 'inbox', items: [['rekanan', 'Master Rekanan', 'store'], ['kontrak', 'Data Kontrak', 'contract'], ['jaminan', 'Monitoring Jaminan', 'shield'], ['tagihan', 'Data Tagihan', 'inbox'], ['pengajuan', 'Pengajuan Pembayaran', 'send']] },
-  { g: 'Laporan', i: 'book', items: [['kartu', 'Kartu Hutang Rekanan', 'book'], ['jatuhtempo', 'Rekap Jatuh Tempo', 'calendar']] },
+  { g: 'Tagihan', i: 'inbox', items: [['rekanan', 'Master Rekanan', 'store'], ['kontrak', 'Data Kontrak', 'contract'], ['jaminan', 'Monitoring Jaminan', 'shield'], ['tagihan', 'Data Tagihan', 'inbox'], ['verifikasi', 'Verifikasi Dokumen', 'clipcheck'], ['pengajuan', 'Pengajuan Pembayaran', 'send']] },
+  { g: 'Laporan', i: 'book', items: [['pembayaran', 'Monitoring Pembayaran', 'cash'], ['pajak', 'Monitoring Pajak', 'percent'], ['kartu', 'Kartu Hutang Rekanan', 'book'], ['jatuhtempo', 'Rekap Jatuh Tempo', 'calendar']] },
   { g: 'Rencana Dana', i: 'wallet', items: [['rkd', 'Rencana Kebutuhan Dana', 'wallet']] },
   { g: 'Administrasi', i: 'settings', admin: true, items: [['pengguna', 'Kelola Pengguna', 'users'], ['pengaturan', 'Pengaturan', 'settings']] },
 ];
@@ -983,13 +1072,13 @@ function go(page, replace) {
 }
 window.addEventListener('popstate', () => { const h = location.hash.slice(1); if (S.user && PAGE_TITLE[h]) { S.page = h; S.sel.clear(); render(); } });
 function render() {
-  renderNav(); paintLogos(S.d.settings);
+  renderNav(); paintLogos(S.d.settings); renderNotif();
   document.title = `${PAGE_TITLE[S.page]} — Monitoring Tagihan`;
   const fn = PAGES[S.page] || PAGES.dashboard;
   const keep = document.activeElement?.id;
   const pos = document.activeElement?.selectionStart;
   const grp = PAGE_GROUP[S.page];
-  $('#content').innerHTML = `<div class="page-head"><div><div class="crumb">${esc(grp === 'Dashboard' ? S.d.settings.nama_proyek : grp)}</div><h1>${esc(PAGE_TITLE[S.page])}</h1></div></div>` + fn();
+  $('#content').innerHTML = (S.page === 'dashboard' ? '' : `<div class="page-head"><div><div class="crumb">${esc(grp === 'Dashboard' ? S.d.settings.nama_proyek : grp)}</div><h1>${esc(PAGE_TITLE[S.page])}</h1></div></div>`) + fn();
   cardify($('#content'));
   paintIcons($('#content'));
   bindMoney($('#content'));
@@ -1126,94 +1215,6 @@ function bars(items, fmt = fmtShort) {
     : `<div class="empty" style="padding:24px">Belum ada data.</div>`;
 }
 
-/* ================= DASHBOARD ================= */
-PAGES.dashboard = () => {
-  const d = S.d, f = S.f, cur = f.d_cur || 'all', rk = f.d_rek || '';
-  const okCur = x => cur === 'all' || (x.mata_uang || 'IDR') === cur;
-  const conv = (v, kurs) => (cur === 'all' ? idr(v, kurs) : num(v));
-  const kontrak = d.kontrak.filter(k => okCur(k) && (!rk || k.rekanan_id === rk));
-  const tag = d.tagihan.filter(t => t.status !== 'batal' && okCur(t) && (!rk || t.rekanan_id === rk));
-  const totKontrak = kontrak.reduce((a, k) => a + conv(nilaiKontrak(k), k.kurs), 0);
-  const tertagih = tag.reduce((a, t) => a + conv(t.nilai_bruto, t.kurs), 0);
-  const dibayar = tag.filter(t => t.status === 'sudah_bayar').reduce((a, t) => a + conv(t.nilai_bruto, t.kurs), 0);
-  const out = tag.filter(t => t.status === 'belum_bayar');
-  const outNet = out.reduce((a, t) => a + conv(t.nilai_pembayaran, t.kurs), 0);
-  const unit = cur === 'USD' ? 'USD' : 'IDR';
-  const money = v => fmtRp(v, unit);
-  // posisi dokumen (tagihan belum lunas)
-  const posMap = {}; for (const t of out) { const p = t.posisi_dokumen || '-'; (posMap[p] ||= { n: 0, v: 0 }); posMap[p].n++; posMap[p].v += conv(t.nilai_pembayaran, t.kurs); }
-  const posItems = posisiList().filter(p => posMap[p]).map(p => ({ l: p, v: posMap[p].n, txt: `${posMap[p].n} · ${fmtShort(posMap[p].v)}` }));
-  for (const p of Object.keys(posMap)) if (!posisiList().includes(p)) posItems.push({ l: p, v: posMap[p].n, txt: `${posMap[p].n} · ${fmtShort(posMap[p].v)}` });
-  // jenis & kategori
-  const sumBy = (rows, key) => { const m = {}; for (const t of rows) m[t[key]] = (m[t[key]] || 0) + conv(t.nilai_bruto, t.kurs); return m; };
-  const jenis = sumBy(tag, 'jenis'), kat = sumBy(tag, 'kategori');
-  // pareto rekanan
-  const perRek = {}; for (const t of tag) perRek[t.rekanan_id] = (perRek[t.rekanan_id] || 0) + conv(t.nilai_bruto, t.kurs);
-  const pareto = Object.entries(perRek).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([id, v]) => ({ l: rekNama(id), v }));
-  // jatuh tempo
-  const bucket = { lewat: { n: 0, v: 0 }, d7: { n: 0, v: 0 }, d30: { n: 0, v: 0 }, lebih: { n: 0, v: 0 }, tanpa: { n: 0, v: 0 } };
-  for (const t of out) { const b = bucket[jtBucket(t)]; b.n++; b.v += conv(t.nilai_pembayaran, t.kurs); }
-  const months = []; const base = d.today.slice(0, 7);
-  for (let i = 0; i < 6; i++) { const dt = new Date(Date.UTC(+base.slice(0, 4), +base.slice(5, 7) - 1 + i, 1)); months.push(dt.toISOString().slice(0, 7)); }
-  const tl = [{ k: 'lewat', l: 'Terlambat', v: bucket.lewat.v, late: true }, ...months.map(m => ({ k: m, l: BULAN[+m.slice(5) - 1].slice(0, 3) + ' ' + m.slice(2, 4), v: 0 }))];
-  for (const t of out) { if (!t.tanggal_jatuh_tempo || t.tanggal_jatuh_tempo < d.today) continue; const c = tl.find(x => x.k === t.tanggal_jatuh_tempo.slice(0, 7)); if (c) c.v += conv(t.nilai_pembayaran, t.kurs); }
-  const tlMax = Math.max(1, ...tl.map(x => x.v));
-  // jaminan
-  const jam = d.jaminan.filter(j => { const k = d.konById[j.kontrak_id]; return k && okCur(k) && (!rk || k.rekanan_id === rk); });
-  const jamSt = {}; for (const j of jam) { const s = statusJaminan(j).l; jamSt[s] = (jamSt[s] || 0) + 1; }
-  const jamWarn = jam.filter(j => ['Akan Berakhir', 'Lewat Jatuh Tempo'].includes(statusJaminan(j).l)).sort((a, b) => (a.tanggal_berakhir || '').localeCompare(b.tanggal_berakhir || '')).slice(0, 6);
-  // sisa uang muka
-  const umTagih = tag.filter(t => t.jenis === 'Uang Muka').reduce((a, t) => a + conv(t.nilai_bruto, t.kurs), 0);
-  const umPotong = tag.reduce((a, t) => a + conv(t.potongan_uang_muka, t.kurs), 0);
-  const belumAju = out.filter(t => !t.pengajuan_id), aju = out.filter(t => t.pengajuan_id);
-  const ringkas = d.rekanan.filter(r => !rk || r.id === rk).map(r => {
-    const ks = kontrak.filter(k => k.rekanan_id === r.id), ts = tag.filter(t => t.rekanan_id === r.id);
-    const nk = ks.reduce((a, k) => a + conv(nilaiKontrak(k), k.kurs), 0), tt = ts.reduce((a, t) => a + conv(t.nilai_bruto, t.kurs), 0);
-    const db = ts.filter(t => t.status === 'sudah_bayar').reduce((a, t) => a + conv(t.nilai_bruto, t.kurs), 0);
-    return { r, nk, tt, db, out: tt - db };
-  }).filter(x => x.nk || x.tt).sort((a, b) => b.out - a.out).slice(0, 10);
-
-  return `
-  <div class="filters">
-    <select class="inp" data-f="d_cur">${optList([['all', 'Semua mata uang (setara IDR)'], ['IDR', 'IDR saja'], ['USD', 'USD saja']], cur)}</select>
-    <select class="inp" data-f="d_rek" style="min-width:220px">${optList(d.rekanan.map(r => [r.id, r.nama_vendor]), rk, 'Semua rekanan')}</select>
-  </div>
-  <div class="kpis k3">
-    <div class="card kpi"><div class="l">${ico('contract')}Total Nilai Kontrak</div><div class="v">${money(totKontrak)}</div><div class="s">${kontrak.length} kontrak</div></div>
-    <div class="card kpi"><div class="l">${ico('inbox')}Total Tagihan Ditagihkan</div><div class="v">${money(tertagih)}</div><div class="s">${tag.length} tagihan (nilai bruto)</div></div>
-    <div class="card kpi"><div class="l">${ico('check')}Sudah Dibayar</div><div class="v">${money(dibayar)}</div><div class="s">${tag.filter(t => t.status === 'sudah_bayar').length} tagihan lunas</div></div>
-    <div class="card kpi"><div class="l">${ico('clock')}Outstanding</div><div class="v">${money(tertagih - dibayar)}</div><div class="s">Bersih dibayar: ${money(outNet)}</div></div>
-    <div class="card kpi"><div class="l">${ico('percent')}% Tertagih (vs Kontrak)</div><div class="v">${fmtN(pct(tertagih, totKontrak), 1)}%</div><div class="progress"><i style="width:${Math.min(100, pct(tertagih, totKontrak))}%"></i></div></div>
-    <div class="card kpi"><div class="l">${ico('trend')}% Dibayar (vs Tertagih)</div><div class="v">${fmtN(pct(dibayar, tertagih), 1)}%</div><div class="progress"><i style="width:${Math.min(100, pct(dibayar, tertagih))}%"></i></div></div>
-  </div>
-  <div class="dash">
-    <div class="card c5"><div class="card-h"><h3>Outstanding Belum Bayar</h3><a class="btn sm soft" data-nav="tagihan" href="#tagihan">Lihat tagihan</a></div><div class="card-b">
-      <div class="mini">
-        <div><small>Belum diajukan</small><b>${belumAju.length} · ${fmtShort(belumAju.reduce((a, t) => a + conv(t.nilai_pembayaran, t.kurs), 0))}</b></div>
-        <div><small>Sedang diajukan</small><b>${aju.length} · ${fmtShort(aju.reduce((a, t) => a + conv(t.nilai_pembayaran, t.kurs), 0))}</b></div>
-        ${['lewat', 'd7', 'd30', 'lebih'].map(k => `<div><small>${JT_LABEL[k]}</small><b style="${k === 'lewat' && bucket[k].n ? 'color:var(--bad)' : ''}">${bucket[k].n} · ${fmtShort(bucket[k].v)}</b></div>`).join('')}
-      </div></div></div>
-    <div class="card c7"><div class="card-h"><h3>Jadwal Jatuh Tempo — Timeline</h3><span class="badge">nilai bersih dibayar</span></div><div class="card-b">
-      <div class="tl">${tl.map(x => `<div class="col" title="${esc(x.l)}: ${money(x.v)}"><span class="amt">${x.v ? fmtShort(x.v) : ''}</span><div class="stick ${x.late ? 'late' : ''}" style="height:${(x.v / tlMax) * 120}px"></div><small>${x.l}</small></div>`).join('')}</div>
-    </div></div>
-    <div class="card c6"><div class="card-h"><h3>Posisi Dokumen Tagihan</h3><span class="badge">belum lunas: jumlah · nilai</span></div><div class="card-b">${bars(posItems, v => v)}</div></div>
-    <div class="card c6"><div class="card-h"><h3>Pareto 10 Rekanan Tagihan Terbesar</h3></div><div class="card-b">${bars(pareto)}</div></div>
-    <div class="card c4"><div class="card-h"><h3>Komposisi Tagihan per Jenis</h3></div><div class="card-b">${donut(JENIS_TAGIHAN.map(j => ({ l: j, v: jenis[j] || 0 })), { label: fmtShort(tertagih), sub: 'total bruto' })}</div></div>
-    <div class="card c4"><div class="card-h"><h3>Tagihan menurut Kategori Biaya</h3></div><div class="card-b">${donut(KATEGORI.map(([k, l]) => ({ l: k === 'BL' ? 'Biaya Langsung' : 'Biaya Tidak Langsung', v: kat[k] || 0 })), { label: fmtShort(tertagih), sub: 'total bruto' })}</div></div>
-    <div class="card c4"><div class="card-h"><h3>Komposisi Penagihan</h3></div><div class="card-b">${donut([{ l: 'Sudah dibayar', v: dibayar, c: '#10b981' }, { l: 'Outstanding', v: tertagih - dibayar, c: '#f59e0b' }, { l: 'Belum ditagih', v: Math.max(0, totKontrak - tertagih), c: 'var(--line)' }], { label: fmtN(pct(tertagih, totKontrak), 0) + '%', sub: 'tertagih' })}</div></div>
-    <div class="card c6"><div class="card-h"><h3>Informasi Jaminan</h3><a class="btn sm soft" data-nav="jaminan" href="#jaminan">Buka Monitoring Jaminan →</a></div><div class="card-b">
-      <div class="chips">${['Open', 'Akan Berakhir', 'Lewat Jatuh Tempo', 'Close'].map(s => `<span class="chip">${s}: <b>${jamSt[s] || 0}</b></span>`).join('')}</div>
-      ${jamWarn.length ? `<table class="t"><tbody>${jamWarn.map(j => { const k = d.konById[j.kontrak_id]; const st = statusJaminan(j); return `<tr><td><b>${esc(j.jenis)}</b><div class="muted">${esc(rekNama(k?.rekanan_id))} · ${esc(k?.nomor_kontrak)}</div></td><td class="nw">${fmtTgl(j.tanggal_berakhir)}</td><td><span class="badge ${st.c}">${st.l}</span></td></tr>`; }).join('')}</tbody></table>` : '<div class="muted" style="color:var(--muted)">Tidak ada jaminan yang akan berakhir.</div>'}
-    </div></div>
-    <div class="card c6"><div class="card-h"><h3>Sisa Uang Muka</h3></div><div class="card-b">
-      <div class="mini"><div><small>Uang muka ditagihkan</small><b>${money(umTagih)}</b></div><div><small>Sudah dipotong</small><b>${money(umPotong)}</b></div>
-      <div style="grid-column:span 2"><small>Sisa uang muka belum dikembalikan</small><b style="font-size:19px">${money(umTagih - umPotong)}</b><div class="progress"><i style="width:${Math.min(100, pct(umPotong, umTagih))}%"></i></div></div></div>
-    </div></div>
-    <div class="card c12"><div class="card-h"><h3>Ringkasan per Rekanan</h3><a class="btn sm soft" data-nav="kartu" href="#kartu">Kartu Hutang lengkap →</a></div>
-      <div class="tbl-wrap"><table class="t"><thead><tr><th>Rekanan</th><th class="r">Nilai Kontrak</th><th class="r">Tertagih</th><th class="r">%</th><th class="r">Sudah Dibayar</th><th class="r">Outstanding</th></tr></thead>
-      <tbody>${ringkas.length ? ringkas.map(x => `<tr><td><b>${esc(x.r.nama_vendor)}</b><div class="muted">${esc(x.r.kode_nasabah)}</div></td><td class="r">${fmtN(x.nk)}</td><td class="r">${fmtN(x.tt)}</td><td class="r">${fmtN(pct(x.tt, x.nk), 1)}%</td><td class="r">${fmtN(x.db)}</td><td class="r strong">${fmtN(x.out)}</td></tr>`).join('') : emptyRow(6, 'Belum ada data rekanan dan tagihan.')}</tbody></table></div></div>
-  </div>`;
-};
 
 /* ---------------- impor / ekspor umum ---------------- */
 const FIELDS = {
@@ -2210,6 +2211,330 @@ ACTIONS['logo-kotak'] = async v => { const [n, k] = v.split(':'); try { await sa
 ACTIONS['logo-opt'] = async (_, el) => { try { await saveSettings({ logo_bersihkan: el.checked ? '1' : '0' }); } catch (e) { toast(e.message, true); } };
 ACTIONS['set-save'] = (_, b) => busy(b, async () => { await api('/api/settings', { method: 'PUT', body: readForm($('#set-f')) }); toast('Pengaturan disimpan.'); await reload(); });
 
+/* =====================================================================
+   Gabungan desain "KSO Project Finance": dashboard baru, notifikasi,
+   Verifikasi Dokumen, Monitoring Pembayaran, Monitoring Pajak.
+   ===================================================================== */
+
+/* ---------- kelengkapan dokumen ---------- */
+const DOK = [
+  ['invoice', 'Invoice / Kwitansi', true], ['bap', 'Berita Acara Pembayaran', true], ['faktur', 'Faktur Pajak', 'ppn'],
+  ['bupot', 'Bukti Potong PPh', false], ['sj', 'Surat Jalan / DO / Rekap DO', false], ['grses', 'Good Receipt (GR) / SES', true],
+  ['kontrak', 'Kontrak / Purchase Order (PO)', true], ['lain', 'Dokumen Pendukung Lainnya', false],
+];
+const dokList = t => { try { return JSON.parse(t.dokumen || '[]'); } catch { return []; } };
+const dokWajib = t => DOK.filter(([, , w]) => w === true || (w === 'ppn' && num(t.nilai_ppn) > 0)).map(d => d[0]);
+function dokStatus(t) {
+  const ada = new Set(dokList(t)), wajib = dokWajib(t), kurang = wajib.filter(k => !ada.has(k));
+  return { ada: ada.size, total: DOK.length, wajib: wajib.length, kurang, lengkap: !kurang.length, kosong: !ada.size };
+}
+const isRevisi = t => /^revisi/i.test(t.posisi_dokumen || '');
+const isArsip = t => /arsip/i.test(t.posisi_dokumen || '');
+const isAwal = t => /^admin/i.test(t.posisi_dokumen || '') || t.posisi_dokumen === posisiList()[0];
+/* Tahap alur monitoring (berurutan, tidak tumpang tindih) */
+function tahap(t) {
+  if (t.status === 'batal') return 0;
+  if (t.status === 'sudah_bayar') return isArsip(t) ? 5 : 4;
+  if (t.pengajuan_id) return 3;
+  return isAwal(t) ? 1 : 2;
+}
+/* Status ringkas ala referensi */
+function statusRingkas(t) {
+  if (t.status === 'sudah_bayar') return { k: 'lunas', l: 'Lunas', c: 'ok' };
+  if (t.pengajuan_id) return { k: 'bayar', l: 'Menunggu Bayar', c: 'info' };
+  const ds = dokStatus(t);
+  if (isRevisi(t) || (!ds.kosong && !ds.lengkap)) return { k: 'kurang', l: 'Dokumen Kurang', c: 'bad' };
+  return { k: 'verif', l: 'Verifikasi', c: 'warn' };
+}
+const bulanLabel = ym => `${BULAN[+ym.slice(5, 7) - 1].slice(0, 3)} '${ym.slice(2, 4)}`;
+const bulanPanjang = ym => `${BULAN[+ym.slice(5, 7) - 1]} ${ym.slice(0, 4)}`;
+const addMonth = (ym, n) => { const d = new Date(Date.UTC(+ym.slice(0, 4), +ym.slice(5, 7) - 1 + n, 1)); return d.toISOString().slice(0, 7); };
+const monthsOf = list => [...new Set(list.filter(Boolean).map(d => d.slice(0, 7)))].sort().reverse();
+
+/* ================= DASHBOARD ================= */
+PAGES.dashboard = () => {
+  const d = S.d, f = S.f, cur = f.d_cur || 'all', rk = f.d_rek || '', per = f.d_per || '';
+  const okCur = x => cur === 'all' || (x.mata_uang || 'IDR') === cur;
+  const conv = (v, kurs) => (cur === 'all' ? idr(v, kurs) : num(v));
+  const unit = cur === 'USD' ? 'USD' : 'IDR', money = v => fmtRp(v, unit);
+  const semua = d.tagihan.filter(t => t.status !== 'batal' && okCur(t) && (!rk || t.rekanan_id === rk));
+  const inPer = (t, ym) => !ym || (t.tanggal_invoice || '').startsWith(ym);
+  const tag = semua.filter(t => inPer(t, per));
+  const total = tag.reduce((a, t) => a + conv(t.nilai_bruto, t.kurs), 0);
+  const belum = tag.filter(t => t.status === 'belum_bayar'), lunas = tag.filter(t => t.status === 'sudah_bayar');
+  const vBelum = belum.reduce((a, t) => a + conv(t.nilai_bruto, t.kurs), 0), vLunas = lunas.reduce((a, t) => a + conv(t.nilai_bruto, t.kurs), 0);
+  const urgent = semua.filter(t => t.status === 'belum_bayar' && sisaHari(t) != null && sisaHari(t) <= 7);
+  const late = urgent.filter(t => sisaHari(t) < 0);
+  const vUrgent = urgent.reduce((a, t) => a + conv(t.nilai_pembayaran, t.kurs), 0);
+  let banding = '';
+  if (per) {
+    const prev = semua.filter(t => inPer(t, addMonth(per, -1))).reduce((a, t) => a + conv(t.nilai_bruto, t.kurs), 0);
+    banding = prev ? `${total >= prev ? '↑' : '↓'} ${fmtN(Math.abs(pct(total - prev, prev)), 0)}% dibanding bulan lalu` : 'Bulan lalu belum ada tagihan';
+  }
+  // tren 6 bulan
+  const end = per || d.today.slice(0, 7), months = [...Array(6)].map((_, i) => addMonth(end, i - 5));
+  const tren = months.map(m => ({ m, masuk: semua.filter(t => (t.tanggal_invoice || '').startsWith(m)).reduce((a, t) => a + conv(t.nilai_bruto, t.kurs), 0),
+    bayar: semua.filter(t => t.status === 'sudah_bayar' && (t.tanggal_bayar || '').startsWith(m)).reduce((a, t) => a + conv(t.nilai_pembayaran, t.kurs), 0) }));
+  const tMax = Math.max(1, ...tren.flatMap(x => [x.masuk, x.bayar]));
+  // status donut
+  const st = { verif: 0, bayar: 0, lunas: 0, kurang: 0 };
+  for (const t of tag) st[statusRingkas(t).k] += conv(t.nilai_bruto, t.kurs);
+  // alur
+  const alur = [[1, 'Tagihan Masuk', 'Invoice & dokumen diterima'], [2, 'Verifikasi Dokumen', 'Invoice, FP, GR/SES, dll.'], [3, 'Proses Approval', 'Pengajuan pembayaran'],
+    [4, 'Pembayaran', 'Transfer & bukti bayar'], [5, 'Selesai / Arsip', 'Dokumen tersimpan']].map(([n, l, s]) => {
+    const ts = tag.filter(t => tahap(t) === n); return { n, l, s, c: ts.length, v: ts.reduce((a, t) => a + conv(t.nilai_bruto, t.kurs), 0) };
+  });
+  // panel lama (tetap dipakai)
+  const kontrak = d.kontrak.filter(k => okCur(k) && (!rk || k.rekanan_id === rk));
+  const totKontrak = kontrak.reduce((a, k) => a + conv(nilaiKontrak(k), k.kurs), 0);
+  const tertagihAll = semua.reduce((a, t) => a + conv(t.nilai_bruto, t.kurs), 0);
+  const out = semua.filter(t => t.status === 'belum_bayar');
+  const posMap = {}; for (const t of out) { const p = t.posisi_dokumen || '-'; (posMap[p] ||= { n: 0, v: 0 }); posMap[p].n++; posMap[p].v += conv(t.nilai_pembayaran, t.kurs); }
+  const posItems = [...posisiList().filter(p => posMap[p]), ...Object.keys(posMap).filter(p => !posisiList().includes(p))].map(p => ({ l: p, v: posMap[p].n, txt: `${posMap[p].n} · ${fmtShort(posMap[p].v)}` }));
+  const perRek = {}; for (const t of tag) perRek[t.rekanan_id] = (perRek[t.rekanan_id] || 0) + conv(t.nilai_bruto, t.kurs);
+  const pareto = Object.entries(perRek).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([id, v]) => ({ l: rekNama(id), v }));
+  const jenis = {}; for (const t of tag) jenis[t.jenis] = (jenis[t.jenis] || 0) + conv(t.nilai_bruto, t.kurs);
+  const jam = d.jaminan.filter(j => { const k = d.konById[j.kontrak_id]; return k && okCur(k) && (!rk || k.rekanan_id === rk); });
+  const jamSt = {}; for (const j of jam) { const s = statusJaminan(j).l; jamSt[s] = (jamSt[s] || 0) + 1; }
+  const jamWarn = jam.filter(j => ['Akan Berakhir', 'Lewat Jatuh Tempo'].includes(statusJaminan(j).l)).sort((a, b) => (a.tanggal_berakhir || '').localeCompare(b.tanggal_berakhir || '')).slice(0, 5);
+  const umTagih = semua.filter(t => t.jenis === 'Uang Muka').reduce((a, t) => a + conv(t.nilai_bruto, t.kurs), 0);
+  const umPotong = semua.reduce((a, t) => a + conv(t.potongan_uang_muka, t.kurs), 0);
+  const terbaru = [...tag].sort((a, b) => (b.tanggal_invoice || '').localeCompare(a.tanggal_invoice || '') || b.nomor_tagihan.localeCompare(a.nomor_tagihan)).slice(0, innerWidth < 700 ? 5 : 8);
+  const periodeOpts = monthsOf(d.tagihan.map(t => t.tanggal_invoice)).map(m => [m, bulanPanjang(m)]);
+  const nm = (S.user.nama || S.user.username).split(' ')[0];
+  const sumSt = st.verif + st.bayar + st.lunas + st.kurang;
+
+  return `
+  <div class="dash-head">
+    <div><div class="crumb">Selamat datang, <b>${esc(nm)}</b> · ${esc(fmtTglPanjang(d.today))}</div><h1>Dashboard Monitoring Tagihan Rekanan</h1>
+      <p>Pantau seluruh proses tagihan rekanan ${esc(d.settings.nama_proyek)}, mulai dari penerimaan dokumen hingga pembayaran.</p></div>
+    <div class="dash-filters">
+      <label class="period">${ico('calendar')}<span>Periode</span><select data-f="d_per">${optList(periodeOpts, per, 'Semua periode')}</select></label>
+      <select class="inp" data-f="d_cur">${optList([['all', 'Semua mata uang (setara IDR)'], ['IDR', 'IDR saja'], ['USD', 'USD saja']], cur)}</select>
+      <select class="inp" data-f="d_rek">${optList(d.rekanan.map(r => [r.id, r.nama_vendor]), rk, 'Semua rekanan')}</select>
+    </div>
+  </div>
+  <div class="metrics">
+    <article class="metric"><div class="m-lbl"><span>Total Tagihan Masuk</span><span class="m-ico">${ico('inbox')}</span></div><h2>${money(total)}</h2><small>${per ? banding : `${tag.length} tagihan · semua periode`}</small></article>
+    <article class="metric orange"><div class="m-lbl"><span>Tagihan Belum Dibayar</span><span class="m-ico">${ico('clock')}</span></div><h2>${money(vBelum)}</h2><small>${fmtN(pct(vBelum, total), 1)}% dari total tagihan · ${belum.length} tagihan</small></article>
+    <article class="metric green"><div class="m-lbl"><span>Tagihan Sudah Dibayar</span><span class="m-ico">${ico('check')}</span></div><h2>${money(vLunas)}</h2><small>${fmtN(pct(vLunas, total), 1)}% dari total tagihan · ${lunas.length} tagihan</small></article>
+    <article class="metric red" data-act="dash-go" data-id="urgent" style="cursor:pointer"><div class="m-lbl"><span>Jatuh Tempo ≤ 7 Hari</span><span class="m-ico">${ico('alert')}</span></div><h2>${money(vUrgent)}</h2><small>${urgent.length ? `${urgent.length} tagihan${late.length ? ` · ${late.length} sudah terlambat` : ''} — perlu tindak lanjut segera` : 'Tidak ada yang mendesak'}</small></article>
+  </div>
+  <div class="mid3">
+    <section class="card panel"><div class="p-h"><h3>${ico('trend')}Tren Tagihan &amp; Pembayaran</h3><div class="lgd"><span><i style="background:var(--p)"></i>Tagihan masuk</span><span><i style="background:#16b981"></i>Pembayaran</span></div></div>
+      <div class="gchart">${tren.map(x => `<div class="gm" title="${bulanPanjang(x.m)} — masuk ${money(x.masuk)}, dibayar ${money(x.bayar)}"><div class="gb"><i style="height:${(x.masuk / tMax) * 100}%"><em>${x.masuk ? fmtShort(x.masuk) : ''}</em></i><i class="pay" style="height:${(x.bayar / tMax) * 100}%"><em>${x.bayar ? fmtShort(x.bayar) : ''}</em></i></div><span>${bulanLabel(x.m)}</span></div>`).join('')}</div></section>
+    <section class="card panel"><div class="p-h"><h3>${ico('pie')}Status Tagihan</h3></div>
+      ${donut([{ l: 'Menunggu verifikasi', v: st.verif, c: 'var(--p)', txt: fmtN(pct(st.verif, sumSt), 1) + '%' }, { l: 'Menunggu pembayaran', v: st.bayar, c: '#f59e0b', txt: fmtN(pct(st.bayar, sumSt), 1) + '%' },
+        { l: 'Lunas', v: st.lunas, c: '#16b981', txt: fmtN(pct(st.lunas, sumSt), 1) + '%' }, { l: 'Dokumen kurang', v: st.kurang, c: '#ef4444', txt: fmtN(pct(st.kurang, sumSt), 1) + '%' }], { size: 132, label: fmtShort(sumSt), sub: 'total tagihan' })}</section>
+    <section class="card panel"><div class="p-h"><h3>${ico('bolt')}Quick Menu</h3></div><div class="quick">
+      ${can('tagihan') ? `<button type="button" data-act="tag-form">${ico('plus')}Tambah Tagihan</button><button type="button" data-act="imp" data-id="tagihan">${ico('upload')}Upload Excel Tagihan</button>` : ''}
+      <button type="button" data-nav="verifikasi">${ico('clipcheck')}Verifikasi Dokumen</button>
+      <button type="button" data-nav="pembayaran">${ico('cash')}Rekap Pembayaran</button>
+      <button type="button" data-nav="kartu">${ico('book')}Lihat Laporan</button></div></section>
+  </div>
+  <section class="card panel" style="margin-bottom:16px"><div class="p-h"><h3>${ico('flow')}Alur Monitoring Tagihan</h3><span class="muted" style="color:var(--muted);font-size:12px">${per ? bulanPanjang(per) : 'Semua periode'} · klik tahap untuk melihat tagihannya</span></div>
+    <div class="steps">${alur.map((a, i) => `${i ? `<span class="arrow">${ico('arrow')}</span>` : ''}<button type="button" class="step" data-act="dash-go" data-id="t${a.n}"><span class="num">${a.n}</span><span><b>${a.l}</b><small>${a.s}</small><em>${a.c} tagihan · ${fmtShort(a.v)}</em></span></button>`).join('')}</div></section>
+  <section class="card panel" style="margin-bottom:16px"><div class="p-h"><h3>${ico('inbox')}Daftar Tagihan Terbaru</h3><a class="btn sm soft" data-nav="tagihan" href="#tagihan">Lihat semua tagihan →</a></div>
+    <div class="tbl-wrap"><table class="t"><thead><tr><th>No.</th><th>Nama Rekanan</th><th>No. Invoice</th><th>Tgl Invoice</th><th class="r">Nilai Tagihan</th><th>Jatuh Tempo</th><th>Posisi</th><th>Status</th><th></th></tr></thead>
+    <tbody>${terbaru.length ? terbaru.map(t => { const s = statusRingkas(t); return `<tr><td class="nw">${esc(t.nomor_tagihan)}</td><td>${esc(rekNama(t.rekanan_id))}</td><td class="nw">${esc(t.nomor_invoice)}</td><td class="nw">${fmtTgl(t.tanggal_invoice)}</td>
+      <td class="r">${fmtRp(t.nilai_bruto, t.mata_uang)}</td><td class="nw">${fmtTgl(t.tanggal_jatuh_tempo)} ${jtBadge(t)}</td><td><span class="badge p">${esc(t.posisi_dokumen)}</span></td><td><span class="badge ${s.c}">${s.l}</span></td>
+      <td class="nw"><a href="#" class="detail" data-act="tag-view" data-id="${t.id}">Detail →</a></td></tr>`; }).join('') : emptyRow(9, 'Belum ada tagihan pada periode ini.')}</tbody></table></div></section>
+  <div class="dash">
+    <div class="card c6"><div class="card-h"><h3>Posisi Dokumen Tagihan</h3><span class="badge">belum lunas: jumlah · nilai</span></div><div class="card-b">${bars(posItems, v => v)}</div></div>
+    <div class="card c6"><div class="card-h"><h3>Pareto 10 Rekanan Tagihan Terbesar</h3></div><div class="card-b">${bars(pareto)}</div></div>
+    <div class="card c4"><div class="card-h"><h3>Komposisi Tagihan per Jenis</h3></div><div class="card-b">${donut(JENIS_TAGIHAN.map(j => ({ l: j, v: jenis[j] || 0 })), { label: fmtShort(total), sub: 'total bruto' })}</div></div>
+    <div class="card c4"><div class="card-h"><h3>Kontrak vs Penagihan</h3></div><div class="card-b">
+      <div class="mini"><div><small>Total nilai kontrak</small><b>${fmtShort(totKontrak)}</b></div><div><small>Sudah ditagihkan</small><b>${fmtShort(tertagihAll)}</b></div>
+      <div style="grid-column:span 2"><small>% tertagih terhadap kontrak</small><b>${fmtN(pct(tertagihAll, totKontrak), 1)}%</b><div class="progress"><i style="width:${Math.min(100, pct(tertagihAll, totKontrak))}%"></i></div></div>
+      <div style="grid-column:span 2"><small>Sisa uang muka belum dikembalikan</small><b>${money(umTagih - umPotong)}</b></div></div></div></div>
+    <div class="card c4"><div class="card-h"><h3>Informasi Jaminan</h3><a class="btn sm soft" data-nav="jaminan" href="#jaminan">Buka →</a></div><div class="card-b">
+      <div class="chips">${['Open', 'Akan Berakhir', 'Lewat Jatuh Tempo', 'Close'].map(s => `<span class="chip">${s}: <b>${jamSt[s] || 0}</b></span>`).join('')}</div>
+      ${jamWarn.length ? jamWarn.map(j => { const k = d.konById[j.kontrak_id], s = statusJaminan(j); return `<div class="jrow"><span><b>${esc(j.jenis)}</b><small>${esc(rekNama(k?.rekanan_id))} · ${fmtTgl(j.tanggal_berakhir)}</small></span><span class="badge ${s.c}">${s.l}</span></div>`; }).join('') : '<div style="color:var(--muted)">Tidak ada jaminan yang akan berakhir.</div>'}</div></div>
+  </div>`;
+};
+ACTIONS['dash-go'] = k => {
+  for (const x of Object.keys(S.f)) if (x.startsWith('t_') && x !== 't_panel') delete S.f[x];
+  if (S.f.d_rek) S.f.t_rek = S.f.d_rek;
+  const m = { urgent: { t_st: 'aktif', t_sort: 'jt' }, t1: { t_st: 'belum' }, t2: { t_st: 'belum' }, t3: { t_st: 'diajukan' }, t4: { t_st: 'lunas' }, t5: { t_st: 'lunas', t_pos: posisiList().find(p => /arsip/i.test(p)) || '' } }[k] || {};
+  Object.assign(S.f, m); go('tagihan');
+};
+
+/* ================= NOTIFIKASI ================= */
+function notifItems() {
+  const d = S.d; if (!d) return [];
+  const aktif = d.tagihan.filter(t => t.status === 'belum_bayar');
+  const late = aktif.filter(t => sisaHari(t) != null && sisaHari(t) < 0), week = aktif.filter(t => sisaHari(t) != null && sisaHari(t) >= 0 && sisaHari(t) <= 7);
+  const jam = d.jaminan.filter(j => ['Akan Berakhir', 'Lewat Jatuh Tempo'].includes(statusJaminan(j).l));
+  const rev = aktif.filter(isRevisi), kurang = aktif.filter(t => !t.pengajuan_id && !dokStatus(t).kosong && !dokStatus(t).lengkap);
+  return [
+    late.length && { ic: 'alert', c: 'bad', t: `${late.length} tagihan sudah lewat jatuh tempo`, s: fmtRp(late.reduce((a, t) => a + idr(t.nilai_pembayaran, t.kurs), 0)), go: 'late' },
+    week.length && { ic: 'clock', c: 'warn', t: `${week.length} tagihan jatuh tempo ≤ 7 hari`, s: fmtRp(week.reduce((a, t) => a + idr(t.nilai_pembayaran, t.kurs), 0)), go: 'week' },
+    jam.length && { ic: 'shield', c: 'warn', t: `${jam.length} jaminan akan/sudah berakhir`, s: 'Periksa perpanjangan jaminan', go: 'jam' },
+    rev.length && { ic: 'undo', c: 'bad', t: `${rev.length} tagihan di posisi Revisi`, s: 'Perlu perbaikan dokumen', go: 'rev' },
+    kurang.length && { ic: 'clipcheck', c: 'info', t: `${kurang.length} tagihan dokumennya belum lengkap`, s: 'Lengkapi di Verifikasi Dokumen', go: 'dok' },
+  ].filter(Boolean);
+}
+function renderNotif() {
+  const it = notifItems(), n = it.length, c = $('#notif-cnt');
+  if (!c) return;
+  c.textContent = n; c.classList.toggle('hidden', !n);
+  $('#notif-dd').innerHTML = `<div class="nd-h"><b>Notifikasi</b><small>${n ? `${n} hal perlu perhatian` : 'Semua aman'}</small></div>` +
+    (n ? it.map(x => `<button type="button" data-act="notif-go" data-id="${x.go}"><span class="nd-ic ${x.c}">${ico(x.ic)}</span><span><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span></button>`).join('')
+      : `<div class="nd-empty">${ico('check')}<span>Tidak ada tagihan mendesak.</span></div>`);
+}
+ACTIONS['notif-go'] = k => {
+  $('#notif-dd').classList.add('hidden');
+  for (const x of Object.keys(S.f)) if (x.startsWith('t_') && x !== 't_panel') delete S.f[x];
+  if (k === 'late') { S.f.t_st = 'aktif'; S.f.t_jt = 'lewat'; go('tagihan'); }
+  else if (k === 'week') { S.f.t_st = 'aktif'; S.f.t_jt = 'd7'; go('tagihan'); }
+  else if (k === 'rev') { S.f.t_st = 'aktif'; S.f.t_pos = posisiList().find(p => /^revisi/i.test(p)) || ''; go('tagihan'); }
+  else if (k === 'jam') { S.f.j_st = ''; go('jaminan'); }
+  else { S.f.v_st = 'kurang'; go('verifikasi'); }
+};
+$('#notif-btn').onclick = e => { e.stopPropagation(); renderNotif(); $('#notif-dd').classList.toggle('hidden'); $('#user-dd').classList.add('hidden'); };
+document.addEventListener('click', e => { if (!e.target.closest('.notif-wrap')) $('#notif-dd')?.classList.add('hidden'); });
+
+/* ================= VERIFIKASI DOKUMEN ================= */
+function verRows() {
+  const f = S.f, q = f.q_ver || '', st = f.v_st || '', lingkup = f.v_ling || 'aktif';
+  return S.d.tagihan.filter(t => {
+    if (t.status === 'batal') return false;
+    if (lingkup === 'aktif' && t.status !== 'belum_bayar') return false;
+    const ds = dokStatus(t);
+    if (st === 'lengkap' && !ds.lengkap) return false;
+    if (st === 'kurang' && (ds.lengkap || ds.kosong)) return false;
+    if (st === 'kosong' && !(ds.kosong && !ds.lengkap)) return false;
+    if (f.v_rek && t.rekanan_id !== f.v_rek) return false;
+    return match(q, t.nomor_tagihan, t.nomor_invoice, rekNama(t.rekanan_id), t.posisi_dokumen);
+  }).sort((a, b) => dokStatus(a).lengkap - dokStatus(b).lengkap || dokStatus(a).kosong - dokStatus(b).kosong || (a.tanggal_jatuh_tempo || '9').localeCompare(b.tanggal_jatuh_tempo || '9'));
+}
+PAGES.verifikasi = () => {
+  const all = S.d.tagihan.filter(t => t.status === 'belum_bayar'), rows = verRows(), w = can('tagihan');
+  const n = k => all.filter(t => { const s = dokStatus(t); return k === 'lengkap' ? s.lengkap : k === 'kurang' ? !s.lengkap && !s.kosong : s.kosong && !s.lengkap; }).length;
+  return `
+  <div class="metrics">
+    <article class="metric green" data-act="ver-st" data-id="lengkap" style="cursor:pointer"><div class="m-lbl"><span>Dokumen Lengkap</span><span class="m-ico">${ico('check')}</span></div><h2>${n('lengkap')}</h2><small>tagihan belum lunas siap diajukan</small></article>
+    <article class="metric red" data-act="ver-st" data-id="kurang" style="cursor:pointer"><div class="m-lbl"><span>Dokumen Kurang</span><span class="m-ico">${ico('alert')}</span></div><h2>${n('kurang')}</h2><small>sudah diperiksa, dokumen wajib belum lengkap</small></article>
+    <article class="metric orange" data-act="ver-st" data-id="kosong" style="cursor:pointer"><div class="m-lbl"><span>Belum Diperiksa</span><span class="m-ico">${ico('clipcheck')}</span></div><h2>${n('kosong')}</h2><small>belum ada dokumen yang dicentang</small></article>
+    <article class="metric"><div class="m-lbl"><span>Dokumen Wajib</span><span class="m-ico">${ico('file')}</span></div><h2>${DOK.filter(x => x[2]).length}</h2><small>${DOK.filter(x => x[2]).map(x => x[1].split(' /')[0]).join(', ')}</small></article>
+  </div>
+  <div class="toolbar">${searchBox('q_ver', 'Cari no. tagihan, invoice, rekanan, posisi…')}
+    <select class="inp" data-f="v_st" style="width:auto">${optList([['kurang', 'Dokumen kurang'], ['lengkap', 'Dokumen lengkap'], ['kosong', 'Belum diperiksa']], S.f.v_st || '', 'Semua kelengkapan')}</select>
+    <select class="inp" data-f="v_ling" style="width:auto">${optList([['aktif', 'Belum lunas'], ['semua', 'Termasuk yang lunas']], S.f.v_ling || 'aktif')}</select>
+    <select class="inp" data-f="v_rek" style="width:auto">${optList(S.d.rekanan.map(r => [r.id, r.nama_vendor]), S.f.v_rek || '', 'Semua rekanan')}</select></div>
+  <div class="card"><div class="tbl-wrap"><table class="t">
+    <thead><tr><th>No.</th><th>Rekanan</th><th>No. Invoice</th><th>Posisi</th><th class="r">Nilai Pembayaran</th><th>Kelengkapan</th><th>Dokumen Kurang</th><th>Status</th><th></th></tr></thead>
+    <tbody>${rows.length ? slice('ver', rows).map(t => {
+      const ds = dokStatus(t), s = ds.lengkap ? { l: 'Lengkap', c: 'ok' } : ds.kosong ? { l: 'Belum diperiksa', c: 'warn' } : { l: 'Dokumen Kurang', c: 'bad' };
+      return `<tr><td class="nw"><a href="#" class="strong" data-act="tag-view" data-id="${t.id}">${esc(t.nomor_tagihan)}</a></td><td>${esc(rekNama(t.rekanan_id))}</td><td class="nw">${esc(t.nomor_invoice)}</td>
+      <td><span class="badge p">${esc(t.posisi_dokumen)}</span></td><td class="r">${fmtRp(t.nilai_pembayaran, t.mata_uang)}</td>
+      <td style="min-width:140px"><div class="dokbar"><i style="width:${(ds.ada / ds.total) * 100}%;background:${ds.lengkap ? '#16b981' : '#f59e0b'}"></i></div><small class="muted">${ds.ada}/${ds.total} dokumen</small></td>
+      <td>${ds.kosong && !ds.lengkap ? '<span class="muted">Belum diperiksa</span>' : ds.kurang.length ? ds.kurang.map(k => `<span class="badge bad" style="margin:1px">${esc(DOK.find(x => x[0] === k)[1].split(' /')[0])}</span>`).join('') : '<span class="muted">—</span>'}</td>
+      <td><span class="badge ${s.c}">${s.l}</span></td>
+      <td class="nw"><button class="btn sm ${w ? 'soft' : ''}" data-act="ver-cek" data-id="${t.id}">${ico('clipcheck')}${w ? 'Periksa' : 'Lihat'}</button></td></tr>`;
+    }).join('') : emptyRow(9, 'Tidak ada tagihan yang cocok.')}</tbody></table>${moreBtn('ver', rows.length)}</div></div>`;
+};
+ACTIONS['ver-st'] = k => { S.f.v_st = S.f.v_st === k ? '' : k; render(); };
+ACTIONS['ver-cek'] = id => {
+  const t = S.d.tagById[id], ada = new Set(dokList(t)), wajib = new Set(dokWajib(t)), w = can('tagihan');
+  const m = modal({
+    title: `Kelengkapan Dokumen — ${t.nomor_tagihan}`, body: `
+    <div class="note">${esc(rekNama(t.rekanan_id))} · Invoice <b>${esc(t.nomor_invoice)}</b> · ${fmtRp(t.nilai_pembayaran, t.mata_uang)}</div>
+    <div class="doklist">${DOK.map(([k, l]) => `<label class="chk dokrow"><input type="checkbox" value="${k}" ${ada.has(k) ? 'checked' : ''} ${w ? '' : 'disabled'}><span>${l}</span>${wajib.has(k) ? '<span class="badge warn">Wajib</span>' : '<span class="badge">Opsional</span>'}</label>`).join('')}</div>
+    ${w ? `<div style="margin-top:12px;display:flex;gap:8px"><button type="button" class="btn sm" id="dk-all">Centang semua</button><button type="button" class="btn sm" id="dk-none">Kosongkan</button></div>` : ''}
+    <p style="color:var(--muted);font-size:12px;margin:12px 0 0">Faktur Pajak wajib bila tagihan ada PPN. Hasil ceklis ikut tercetak di Permohonan Pembayaran (kolom ADA/TIDAK).</p>`,
+    foot: w ? `<button class="btn" data-close>Batal</button><button class="btn pri" id="sv">${ico('check')}Simpan</button>` : `<button class="btn pri" data-close>Tutup</button>`,
+  });
+  if (!w) return;
+  $('#dk-all', m).onclick = () => $$('.doklist input', m).forEach(c => c.checked = true);
+  $('#dk-none', m).onclick = () => $$('.doklist input', m).forEach(c => c.checked = false);
+  $('#sv', m).onclick = e => busy(e.currentTarget, async () => {
+    await api(`/api/tagihan/${id}/dokumen`, { method: 'POST', body: { dokumen: $$('.doklist input:checked', m).map(c => c.value) } });
+    m.close(); toast('Kelengkapan dokumen disimpan.'); await reload();
+  });
+};
+
+/* ================= MONITORING PEMBAYARAN ================= */
+function bayarRows() {
+  const per = S.f.b_per || '', rk = S.f.b_rek || '';
+  return S.d.tagihan.filter(t => t.status === 'sudah_bayar' && (!per || (t.tanggal_bayar || '').startsWith(per)) && (!rk || t.rekanan_id === rk))
+    .sort((a, b) => (b.tanggal_bayar || '').localeCompare(a.tanggal_bayar || ''));
+}
+PAGES.pembayaran = () => {
+  const d = S.d, per = S.f.b_per || '', rows = bayarRows();
+  const lunasAll = d.tagihan.filter(t => t.status === 'sudah_bayar');
+  const aju = d.tagihan.filter(t => t.status === 'belum_bayar' && t.pengajuan_id), belum = d.tagihan.filter(t => t.status === 'belum_bayar' && !t.pengajuan_id);
+  const v = list => list.reduce((a, t) => a + idr(t.nilai_pembayaran, t.kurs), 0);
+  const lama = rows.filter(t => t.tanggal_invoice && t.tanggal_bayar).map(t => daysBetween(t.tanggal_invoice, t.tanggal_bayar));
+  const avg = lama.length ? lama.reduce((a, b) => a + b, 0) / lama.length : 0;
+  const bulan = monthsOf(lunasAll.map(t => t.tanggal_bayar));
+  const perBulan = bulan.slice(0, 12).map(m => { const ts = lunasAll.filter(t => (t.tanggal_bayar || '').startsWith(m)); return { m, n: ts.length, bruto: ts.reduce((a, t) => a + idr(t.nilai_bruto, t.kurs), 0), ppn: ts.reduce((a, t) => a + idr(t.nilai_ppn, t.kurs), 0), pph: ts.reduce((a, t) => a + idr(t.nilai_pph, t.kurs), 0), net: v(ts) }; });
+  const mx = Math.max(1, ...perBulan.map(x => x.net));
+  return `
+  <div class="metrics">
+    <article class="metric green"><div class="m-lbl"><span>Sudah Dibayar${per ? ` · ${bulanPanjang(per)}` : ''}</span><span class="m-ico">${ico('check')}</span></div><h2>${fmtRp(v(rows))}</h2><small>${rows.length} tagihan</small></article>
+    <article class="metric orange" data-nav="pengajuan" style="cursor:pointer"><div class="m-lbl"><span>Menunggu Pembayaran</span><span class="m-ico">${ico('send')}</span></div><h2>${fmtRp(v(aju))}</h2><small>${aju.length} tagihan sudah diajukan</small></article>
+    <article class="metric"><div class="m-lbl"><span>Belum Diajukan</span><span class="m-ico">${ico('inbox')}</span></div><h2>${fmtRp(v(belum))}</h2><small>${belum.length} tagihan</small></article>
+    <article class="metric red"><div class="m-lbl"><span>Rata-rata Lama Bayar</span><span class="m-ico">${ico('clock')}</span></div><h2>${fmtN(avg, 0)} hari</h2><small>dari tanggal invoice sampai dibayar</small></article>
+  </div>
+  <div class="dash" style="margin-bottom:16px">
+    <div class="card c12"><div class="card-h"><h3>Realisasi Pembayaran per Bulan</h3><span class="badge">nilai bersih dibayar (IDR)</span></div>
+      <div class="tbl-wrap"><table class="t"><thead><tr><th>Bulan</th><th class="r">Jumlah</th><th class="r">Nilai Bruto</th><th class="r">PPN</th><th class="r">PPh</th><th class="r">Nilai Dibayar</th><th style="width:32%"></th></tr></thead>
+      <tbody>${perBulan.length ? perBulan.map(x => `<tr style="cursor:pointer" data-act="bayar-per" data-id="${x.m}" class="${per === x.m ? 'sel' : ''}"><td class="nw strong">${bulanPanjang(x.m)}</td><td class="r">${x.n}</td><td class="r">${fmtN(x.bruto)}</td><td class="r">${fmtN(x.ppn)}</td><td class="r">${fmtN(x.pph)}</td><td class="r strong">${fmtN(x.net)}</td><td><div class="bar-track"><div class="bar-fill" style="width:${(x.net / mx) * 100}%;background:#16b981"></div></div></td></tr>`).join('') : emptyRow(7, 'Belum ada pembayaran.')}</tbody></table></div></div>
+  </div>
+  <div class="toolbar"><select class="inp" data-f="b_per" style="width:auto">${optList(bulan.map(m => [m, bulanPanjang(m)]), per, 'Semua bulan')}</select>
+    <select class="inp" data-f="b_rek" style="width:auto">${optList(d.rekanan.map(r => [r.id, r.nama_vendor]), S.f.b_rek || '', 'Semua rekanan')}</select><div class="grow"></div>
+    <button class="btn" data-act="bayar-export">${ico('excel')}Export Excel</button></div>
+  <div class="card"><div class="tbl-wrap"><table class="t"><thead><tr><th>No.</th><th>Rekanan</th><th>No. Invoice</th><th>Tgl Invoice</th><th>Tgl Bayar</th><th class="r">Lama</th><th class="r">Nilai Dibayar (IDR)</th><th>Pengajuan</th><th>Bank Tujuan</th></tr></thead>
+  <tbody>${rows.length ? slice('bayar', rows).map(t => { const r = d.rekById[t.rekanan_id] || {}; return `<tr><td class="nw"><a href="#" class="strong" data-act="tag-view" data-id="${t.id}">${esc(t.nomor_tagihan)}</a></td><td>${esc(r.nama_vendor)}</td><td class="nw">${esc(t.nomor_invoice)}</td><td class="nw">${fmtTgl(t.tanggal_invoice)}</td><td class="nw">${fmtTgl(t.tanggal_bayar)}</td>
+    <td class="r">${t.tanggal_invoice && t.tanggal_bayar ? daysBetween(t.tanggal_invoice, t.tanggal_bayar) + ' hr' : '-'}</td><td class="r strong">${fmtN(idr(t.nilai_pembayaran, t.kurs))}</td><td class="nw">${esc(d.pengById[t.pengajuan_id]?.nomor || '-')}</td><td>${esc(r.bank_penerima || '-')}<div class="muted">${esc(r.no_rekening)}</div></td></tr>`; }).join('') : emptyRow(9, 'Belum ada pembayaran pada pilihan ini.')}</tbody>
+  ${rows.length ? `<tfoot><tr><td colspan="6">TOTAL (${rows.length})</td><td class="r">${fmtN(v(rows))}</td><td colspan="2"></td></tr></tfoot>` : ''}</table>${moreBtn('bayar', rows.length)}</div></div>`;
+};
+ACTIONS['bayar-per'] = m => { S.f.b_per = S.f.b_per === m ? '' : m; render(); };
+ACTIONS['bayar-export'] = () => exportXlsx(`monitoring_pembayaran_${S.d.today}.xlsx`, [['Pembayaran', [['No Tagihan', 'Kode Nasabah', 'Rekanan', 'No Invoice', 'Tgl Invoice', 'Tgl Bayar', 'Lama (hari)', 'Mata Uang', 'Nilai Bruto', 'PPN', 'PPh', 'Nilai Dibayar', 'Nilai Dibayar (IDR)', 'No Pengajuan', 'Bank', 'No Rekening'],
+  ...bayarRows().map(t => { const r = S.d.rekById[t.rekanan_id] || {}; return [t.nomor_tagihan, r.kode_nasabah, r.nama_vendor, t.nomor_invoice, t.tanggal_invoice, t.tanggal_bayar, t.tanggal_invoice && t.tanggal_bayar ? daysBetween(t.tanggal_invoice, t.tanggal_bayar) : '', t.mata_uang, t.nilai_bruto, t.nilai_ppn, t.nilai_pph, t.nilai_pembayaran, r2(idr(t.nilai_pembayaran, t.kurs)), S.d.pengById[t.pengajuan_id]?.nomor || '', r.bank_penerima, r.no_rekening]; })]]]);
+
+/* ================= MONITORING PAJAK ================= */
+const PPH_JENIS = ['PPh 21', 'PPh 22', 'PPh 23', 'PPh 4 ayat 2', 'Input Manual'];
+function pajakRows() {
+  const per = S.f.pj_per || '', th = S.f.pj_th || '', st = S.f.pj_stat || '';
+  return S.d.tagihan.filter(t => t.status !== 'batal' && (!st || (st === 'lunas' ? t.status === 'sudah_bayar' : t.status === 'belum_bayar'))
+    && (!th || (t.tanggal_invoice || '').startsWith(th)) && (!per || (t.tanggal_invoice || '').startsWith(per)));
+}
+PAGES.pajak = () => {
+  const d = S.d, rows = pajakRows(), v = (list, k) => list.reduce((a, t) => a + idr(t[k], t.kurs), 0);
+  const tahun = [...new Set(d.tagihan.map(t => (t.tanggal_invoice || '').slice(0, 4)).filter(Boolean))].sort().reverse();
+  const bulan = monthsOf(rows.map(t => t.tanggal_invoice));
+  const noFaktur = rows.filter(t => num(t.nilai_ppn) > 0 && !t.nomor_faktur);
+  const perBulan = bulan.map(m => { const ts = rows.filter(t => (t.tanggal_invoice || '').startsWith(m)); const o = { m, n: ts.length, dpp: v(ts, 'dpp'), ppn: v(ts, 'nilai_ppn'), pph: v(ts, 'nilai_pph') }; for (const j of PPH_JENIS) o[j] = v(ts.filter(t => t.jenis_pph === j), 'nilai_pph'); return o; });
+  const tot = k => perBulan.reduce((a, x) => a + x[k], 0);
+  const perRek = Object.values(rows.reduce((a, t) => { const o = a[t.rekanan_id] ||= { id: t.rekanan_id, dpp: 0, ppn: 0, pph: 0, n: 0 }; o.n++; o.dpp += idr(t.dpp, t.kurs); o.ppn += idr(t.nilai_ppn, t.kurs); o.pph += idr(t.nilai_pph, t.kurs); return a; }, {})).sort((a, b) => b.ppn - a.ppn).slice(0, 10);
+  return `
+  <div class="toolbar"><select class="inp" data-f="pj_th" style="width:auto">${optList(tahun.map(y => [y, 'Tahun ' + y]), S.f.pj_th || '', 'Semua tahun')}</select>
+    <select class="inp" data-f="pj_per" style="width:auto">${optList(monthsOf(d.tagihan.map(t => t.tanggal_invoice)).filter(m => !S.f.pj_th || m.startsWith(S.f.pj_th)).map(m => [m, bulanPanjang(m)]), S.f.pj_per || '', 'Semua bulan')}</select>
+    <select class="inp" data-f="pj_stat" style="width:auto">${optList([['belum', 'Belum lunas'], ['lunas', 'Sudah lunas']], S.f.pj_stat || '', 'Semua status')}</select><div class="grow"></div>
+    <button class="btn" data-act="pajak-export">${ico('excel')}Export Excel</button></div>
+  <div class="metrics">
+    <article class="metric"><div class="m-lbl"><span>Total DPP</span><span class="m-ico">${ico('receipt')}</span></div><h2>${fmtRp(tot('dpp'))}</h2><small>${rows.length} tagihan · berdasarkan tanggal invoice</small></article>
+    <article class="metric orange"><div class="m-lbl"><span>PPN Masukan</span><span class="m-ico">${ico('percent')}</span></div><h2>${fmtRp(tot('ppn'))}</h2><small>DPP × 11/12 × 12% atau sesuai input</small></article>
+    <article class="metric green"><div class="m-lbl"><span>PPh Dipotong</span><span class="m-ico">${ico('cash')}</span></div><h2>${fmtRp(tot('pph'))}</h2><small>${PPH_JENIS.slice(0, 4).map(j => `${j.replace('PPh ', '')}: ${fmtShort(tot(j))}`).join(' · ')}</small></article>
+    <article class="metric red" data-act="pajak-faktur" style="cursor:pointer"><div class="m-lbl"><span>Faktur Belum Diisi</span><span class="m-ico">${ico('alert')}</span></div><h2>${noFaktur.length}</h2><small>tagihan ber-PPN tanpa nomor faktur pajak</small></article>
+  </div>
+  <div class="card" style="margin-bottom:16px"><div class="card-h"><h3>Rekap Pajak per Bulan (masa pajak)</h3><span class="badge">setara IDR</span></div>
+    <div class="tbl-wrap"><table class="t"><thead><tr><th>Masa</th><th class="r">Tagihan</th><th class="r">DPP</th><th class="r">PPN</th>${PPH_JENIS.map(j => `<th class="r">${j === 'Input Manual' ? 'PPh Lainnya' : j}</th>`).join('')}<th class="r">Total PPh</th></tr></thead>
+    <tbody>${perBulan.length ? perBulan.map(x => `<tr><td class="nw strong">${bulanPanjang(x.m)}</td><td class="r">${x.n}</td><td class="r">${fmtN(x.dpp)}</td><td class="r">${fmtN(x.ppn)}</td>${PPH_JENIS.map(j => `<td class="r">${fmtN(x[j])}</td>`).join('')}<td class="r strong">${fmtN(x.pph)}</td></tr>`).join('') : emptyRow(10, 'Belum ada data pajak.')}</tbody>
+    ${perBulan.length ? `<tfoot><tr><td>TOTAL</td><td class="r">${tot('n')}</td><td class="r">${fmtN(tot('dpp'))}</td><td class="r">${fmtN(tot('ppn'))}</td>${PPH_JENIS.map(j => `<td class="r">${fmtN(tot(j))}</td>`).join('')}<td class="r">${fmtN(tot('pph'))}</td></tr></tfoot>` : ''}</table></div></div>
+  <div class="dash">
+    <div class="card c6"><div class="card-h"><h3>PPN &amp; PPh per Rekanan (10 terbesar)</h3></div><div class="tbl-wrap"><table class="t"><thead><tr><th>Rekanan</th><th class="r">DPP</th><th class="r">PPN</th><th class="r">PPh</th></tr></thead>
+      <tbody>${perRek.length ? perRek.map(x => `<tr><td>${esc(rekNama(x.id))}<div class="muted">${x.n} tagihan · NPWP ${esc(d.rekById[x.id]?.npwp || '-')}</div></td><td class="r">${fmtN(x.dpp)}</td><td class="r">${fmtN(x.ppn)}</td><td class="r">${fmtN(x.pph)}</td></tr>`).join('') : emptyRow(4, 'Belum ada data.')}</tbody></table></div></div>
+    <div class="card c6" id="faktur-kosong"><div class="card-h"><h3>Tagihan ber-PPN tanpa Nomor Faktur</h3><span class="badge ${noFaktur.length ? 'bad' : 'ok'}">${noFaktur.length}</span></div><div class="tbl-wrap"><table class="t"><thead><tr><th>No.</th><th>Rekanan</th><th>Invoice</th><th class="r">PPN</th></tr></thead>
+      <tbody>${noFaktur.length ? noFaktur.slice(0, 30).map(t => `<tr><td class="nw"><a href="#" class="strong" data-act="tag-view" data-id="${t.id}">${esc(t.nomor_tagihan)}</a></td><td>${esc(rekNama(t.rekanan_id))}</td><td class="nw">${esc(t.nomor_invoice)}</td><td class="r">${fmtRp(t.nilai_ppn, t.mata_uang)}</td></tr>`).join('') : emptyRow(4, 'Semua tagihan ber-PPN sudah punya nomor faktur.')}</tbody></table></div></div>
+  </div>`;
+};
+ACTIONS['pajak-faktur'] = () => $('#faktur-kosong')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+ACTIONS['pajak-export'] = () => exportXlsx(`monitoring_pajak_${S.d.today}.xlsx`, [['Pajak per Tagihan', [['Masa (bulan invoice)', 'No Tagihan', 'Rekanan', 'NPWP', 'No Invoice', 'Tgl Invoice', 'No Faktur Pajak', 'Mata Uang', 'Kurs', 'DPP', 'PPN', 'Jenis PPh', 'Tarif PPh (%)', 'PPh', 'DPP (IDR)', 'PPN (IDR)', 'PPh (IDR)', 'Status'],
+  ...pajakRows().map(t => { const r = S.d.rekById[t.rekanan_id] || {}; return [(t.tanggal_invoice || '').slice(0, 7), t.nomor_tagihan, r.nama_vendor, r.npwp, t.nomor_invoice, t.tanggal_invoice, t.nomor_faktur, t.mata_uang, t.kurs, t.dpp, t.nilai_ppn, t.jenis_pph, t.tarif_pph, t.nilai_pph, r2(idr(t.dpp, t.kurs)), r2(idr(t.nilai_ppn, t.kurs)), r2(idr(t.nilai_pph, t.kurs)), statusTagihan(t).l]; })]]]);
+
 /* ================= CETAK ================= */
 function printPreview(title, pages, landscape = false) {
   const html = `<div class="doc ${landscape ? 'landscape' : ''}">${pages.map(p => `<div class="pg">${p}</div>`).join('')}</div>`;
@@ -2256,7 +2581,7 @@ function docPermohonan(t, p) {
     <tr><td><b>NET AMOUNT TO BE PAID</b></td><td class="r"><b>${m2(t.nilai_pembayaran, cur)}</b></td></tr>
     <tr><td colspan="2"><i>Terbilang: ${esc(terbilang(t.nilai_pembayaran))} ${cur === 'USD' ? 'dolar Amerika' : 'rupiah'}</i></td></tr></tbody></table>
   <table><thead><tr><th style="width:30px">NO</th><th>PERSYARATAN DOKUMEN</th><th style="width:70px">ADA</th><th style="width:70px">TIDAK</th></tr></thead>
-  <tbody>${DOKUMEN_SYARAT.map((x, i) => `<tr><td class="c">${i + 1}</td><td>${x}</td><td class="c"><span class="box"></span></td><td class="c"><span class="box"></span></td></tr>`).join('')}</tbody></table>
+  <tbody>${DOKUMEN_SYARAT.map((x, i) => { const ada = dokList(t).includes(DOK[i][0]), cek = dokList(t).length > 0; return `<tr><td class="c">${i + 1}</td><td>${x}</td><td class="c"><span class="box">${cek && ada ? '✓' : ''}</span></td><td class="c"><span class="box">${cek && !ada ? '✓' : ''}</span></td></tr>`; }).join('')}</tbody></table>
   <p>Telah diverifikasi kelengkapan, keabsahan dan kesesuaian bukti transaksi dan setuju untuk dibayarkan :</p>
   ${p?.catatan ? `<p><b>Catatan Rekomendasi Pembiayaan :</b> ${esc(p.catatan)}</p>` : ''}
   ${ttdStandar()}`;

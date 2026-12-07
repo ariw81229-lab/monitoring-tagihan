@@ -5,7 +5,7 @@
    - Tabel database dibuat otomatis saat website pertama kali dibuka.
    ===================================================================== */
 
-const SCHEMA_VERSION = 2;
+const SCHEMA_VERSION = 3;
 const SESSION_DAYS = 7;
 const MAX_TRY = 5;        // batas salah kata sandi per username
 const MAX_TRY_IP = 30;    // batas per alamat IP
@@ -112,7 +112,10 @@ const SCHEMA = [
 
 const MIGRATE = [
   `ALTER TABLE users ADD COLUMN must_change INTEGER DEFAULT 0`,
+  `ALTER TABLE tagihan ADD COLUMN dokumen TEXT DEFAULT '[]'`,
 ];
+/* Kelengkapan dokumen tagihan (ceklis Verifikasi Dokumen) */
+const DOKUMEN = ['invoice', 'bap', 'faktur', 'bupot', 'sj', 'grses', 'kontrak', 'lain'];
 
 /* ---------------- utilitas ---------------- */
 class HttpError extends Error { constructor(status, message) { super(message); this.status = status; } }
@@ -818,11 +821,20 @@ async function api(req, env, url) {
   }
   if (p === '/api/tagihan/pindah' && m === 'POST') return json(await pindahPosisi(env, user, await body()));
   if (p === '/api/tagihan/lunas' && m === 'POST') return json(await tandaiLunas(env, user, await body()));
-  if ((r = p.match(/^\/api\/tagihan\/([A-Za-z0-9_-]+)\/(riwayat|batal|pulihkan|batal-lunas)$/))) {
+  if ((r = p.match(/^\/api\/tagihan\/([A-Za-z0-9_-]+)\/(riwayat|batal|pulihkan|batal-lunas|dokumen)$/))) {
     if (r[2] === 'riwayat' && m === 'GET') return json(await all(env, `SELECT * FROM riwayat_posisi WHERE tagihan_id=? ORDER BY waktu`, r[1]));
     if (r[2] === 'batal' && m === 'POST') return json(await batalTagihan(env, user, r[1], await body()));
     if (r[2] === 'pulihkan' && m === 'POST') return json(await pulihkanTagihan(env, user, r[1]));
     if (r[2] === 'batal-lunas' && m === 'POST') return json(await batalLunas(env, user, r[1]));
+    if (r[2] === 'dokumen' && m === 'POST') {
+      need(user, KEUANGAN);
+      const list = (await body()).dokumen;
+      if (!Array.isArray(list) || list.some(x => !DOKUMEN.includes(x))) fail(400, 'Daftar dokumen tidak valid.');
+      const t = await one(env, `SELECT id FROM tagihan WHERE id=?`, r[1]);
+      if (!t) fail(404, 'Tagihan tidak ditemukan.');
+      await env.DB.prepare(`UPDATE tagihan SET dokumen=?, updated_at=? WHERE id=?`).bind(JSON.stringify([...new Set(list)]), new Date().toISOString(), r[1]).run();
+      return json({ ok: true });
+    }
   }
   if (p === '/api/pengajuan' && m === 'POST') return json(await buatPengajuan(env, user, await body()));
   if ((r = p.match(/^\/api\/pengajuan\/([A-Za-z0-9_-]+)$/)) && m === 'PUT') return json(await ubahPengajuan(env, user, r[1], await body()));
