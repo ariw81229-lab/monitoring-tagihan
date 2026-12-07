@@ -243,6 +243,24 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
 .t tr.sel td{background:var(--p-soft)}
 .t td.r,.t th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .t td.nw{white-space:nowrap}
+.pop-wrap{position:relative}
+.cnt-b{background:var(--p);color:#fff;border-radius:20px;font-size:11px;padding:0 7px;line-height:18px;font-weight:700}
+.cnt-b.muted-b{background:var(--line2);color:var(--muted)}
+.pop{position:absolute;top:calc(100% + 8px);left:0;z-index:45;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 44px rgba(16,24,40,.18);animation:pop .14s}
+.pop-filter{width:min(760px,calc(100vw - 40px))}
+.pop-cols{width:310px}
+.pop .btn.ic{flex:none!important;width:32px;min-height:32px}
+.pop-cols .pop-f .btn{flex:1}
+.pop-h{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 10px 16px;border-bottom:1px solid var(--line2)}
+.pop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0 12px;padding:14px 16px 0}
+.pop-grid .fld{margin-bottom:12px}
+.pop-grid .inp{min-height:38px;padding:7px 10px;font-size:13px}
+.pop-list{display:grid;gap:10px;padding:14px 16px}
+.pop-f{display:flex;justify-content:flex-end;gap:8px;padding:10px 14px;border-top:1px solid var(--line2)}
+.fchips{align-items:center}
+.fchip{cursor:pointer;display:inline-flex;align-items:center;gap:5px;background:var(--p-soft);border-color:transparent;color:var(--p-ink)}
+.fchip svg{width:13px;height:13px}
+.fchip:hover{background:var(--p-soft2)}
 .pos-btn{display:inline-flex;align-items:center;gap:4px;border:1px solid transparent;background:var(--p-soft);color:var(--p-ink);border-radius:20px;padding:3px 8px 3px 10px;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap}
 .pos-btn svg{width:13px;height:13px;opacity:.7}
 .pos-btn:hover{border-color:var(--p);background:var(--p-soft2);text-decoration:underline}
@@ -313,7 +331,8 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
 
 /* ---------- responsif ---------- */
 @media (max-width:1400px){.tb-brand,.tb-right{min-width:0}.mainnav{justify-content:flex-start;margin-left:12px}}
-@media (max-width:1180px){.c4,.c5,.c6,.c7,.c8{grid-column:span 12}.grid4{grid-template-columns:repeat(2,1fr)}.mn-top{padding:0 9px}.tb-brand small{display:none}.logo-grid{grid-template-columns:1fr}}
+.pop-grid{}
+@media (max-width:1180px){.pop-grid{grid-template-columns:repeat(2,1fr)}.c4,.c5,.c6,.c7,.c8{grid-column:span 12}.grid4{grid-template-columns:repeat(2,1fr)}.mn-top{padding:0 9px}.tb-brand small{display:none}.logo-grid{grid-template-columns:1fr}}
 @media (max-width:1020px){
   .mainnav{display:none}
   .menu-btn{display:grid}
@@ -368,6 +387,12 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
   .filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px;scrollbar-width:none}
   .filters::-webkit-scrollbar{display:none}
   .filters select.inp{min-width:170px;flex:none;font-size:14px}
+  .toolbar .pop-wrap{flex:1 1 40%}.toolbar .pop-wrap .pop-btn{width:100%}
+  .pop{position:fixed;left:8px;right:8px;top:auto;bottom:8px;width:auto!important;max-height:80dvh;overflow:auto;border-radius:18px}
+  .pop-grid{grid-template-columns:1fr}
+  .pop-f{position:sticky;bottom:0;background:var(--card)}
+  .pop-h{position:sticky;top:0;background:var(--card);z-index:1}
+  .pop-f .btn{flex:1}
   .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
   .chip{white-space:nowrap}
   .modal-bg{padding:0;align-items:stretch}
@@ -558,6 +583,8 @@ const ICONS = {
   user: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
   chev: '<path d="m6 9 6 6 6-6"/>',
+  filter: '<path d="M22 3H2l8 9.46V19l4 2v-8.54z"/>',
+  columns: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18"/>',
   eyeoff: '<path d="M17.9 17.9A10 10 0 0 1 12 20c-7 0-11-8-11-8a18 18 0 0 1 5.1-5.9M9.9 4.2A9 9 0 0 1 12 4c7 0 11 8 11 8a18 18 0 0 1-2.2 3.2M14.1 14.1a3 3 0 1 1-4.2-4.2M1 1l22 22"/>',
   wa: '<path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/>',
   lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
@@ -1466,34 +1493,54 @@ function filteredTagihan() {
     rek: (a, b) => rekNama(a.rekanan_id).localeCompare(rekNama(b.rekanan_id)), posisi: (a, b) => (a.posisi_sejak || '').localeCompare(b.posisi_sejak || '') };
   return rows.sort(srt[f.t_sort || 'baru']);
 }
+/* Kolom rincian nilai yang bisa dipilih tampil/tidak */
+const NILAI_COLS = [['nilai_bruto', 'Nilai Bruto'], ['potongan_uang_muka', 'Ptg. Uang Muka'], ['dpp', 'DPP'], ['potongan_retensi', 'Ptg. Retensi'],
+  ['nilai_ppn', 'PPN'], ['nilai_pph', 'PPh'], ['potongan_lainnya', 'Ptg. Lainnya']];
+const colsOn = () => store.get('tg_cols', innerWidth < 700 ? [] : NILAI_COLS.map(c => c[0]));
+const TAG_FILTERS = () => [
+  ['t_st', 'Status', [['aktif', 'Belum lunas (aktif)'], ['belum', 'Belum diajukan'], ['diajukan', 'Sudah diajukan'], ['lunas', 'Lunas'], ['batal', 'Dibatalkan'], ['semua', 'Semua status']], null, 'aktif'],
+  ['t_pos', 'Posisi dokumen', posisiList(), 'Semua posisi dokumen'],
+  ['t_rek', 'Rekanan', S.d.rekanan.map(r => [r.id, r.nama_vendor]), 'Semua rekanan'],
+  ['t_jenis', 'Jenis tagihan', JENIS_TAGIHAN, 'Semua jenis'],
+  ['t_kat', 'Kategori', KATEGORI, 'Semua kategori'],
+  ['t_jt', 'Jatuh tempo', Object.entries(JT_LABEL).slice(0, 4), 'Semua jatuh tempo'],
+  ['t_scan', 'Status scan', [['ya', 'Sudah discan'], ['tidak', 'Belum discan']], 'Semua'],
+  ['t_kosong', 'Kelengkapan data', [['no_po_sap', 'PO SAP belum diisi'], ['gr_ses', 'GR/SES belum diisi'], ['no_posting', 'No. Posting belum diisi'], ['nomor_faktur', 'Faktur belum diisi']], 'Semua'],
+  ['t_sort', 'Urutkan', [['baru', 'No. Tagihan (terbaru → terlama)'], ['inv', 'Invoice terbaru'], ['nilai', 'Nilai terbesar → terkecil'], ['jt', 'Jatuh tempo terdekat'], ['rek', 'Nama rekanan A–Z'], ['posisi', 'Paling lama di posisi']], null, 'baru'],
+];
+const activeFilters = () => TAG_FILTERS().filter(([k, , , , def]) => S.f[k] && S.f[k] !== (def || ''));
 PAGES.tagihan = () => {
   const d = S.d, f = S.f, rows = filteredTagihan(), w = can('tagihan');
   for (const id of [...S.sel]) if (!d.tagById[id]) S.sel.delete(id);
   const sum = k => rows.reduce((a, t) => a + idr(t[k], t.kurs), 0);
   const allSel = rows.length && rows.every(t => S.sel.has(t.id));
-  const cols = w ? 19 : 18;
+  const on = new Set(colsOn()), vis = NILAI_COLS.filter(c => on.has(c[0]));
+  const cols = (w ? 12 : 11) + vis.length;
+  const act = activeFilters();
+  const labelOf = (list, v) => { const x = list.find(o => (Array.isArray(o) ? o[0] : o) === v); return Array.isArray(x) ? x[1] : x; };
+  const cell = (t, k, dc) => k === 'nilai_pph' ? `<td class="r">${fmtN(t.nilai_pph, dc)}<div class="muted">${t.jenis_pph !== 'Tanpa PPh' ? esc(t.jenis_pph) : ''}</div></td>` : `<td class="r">${fmtN(t[k], dc)}</td>`;
   return `
-  <div class="toolbar">${searchBox('q_tag', 'Cari no. tagihan, invoice, faktur, rekanan, kontrak, PO…')}<div class="grow"></div>
+  <div class="toolbar">${searchBox('q_tag', 'Cari no. tagihan, invoice, faktur, rekanan, kontrak, PO…')}
+    <div class="pop-wrap"><button type="button" class="btn pop-btn ${f.t_panel === 'filter' ? 'soft' : ''}" data-act="tag-panel" data-id="filter" aria-expanded="${f.t_panel === 'filter'}">${ico('filter')}Filter${act.length ? `<span class="cnt-b">${act.length}</span>` : ''}</button>
+      ${f.t_panel === 'filter' ? `<div class="pop pop-filter" role="dialog" aria-label="Filter tagihan"><div class="pop-h"><b>Filter &amp; urutan</b><button type="button" class="btn ic sm" data-act="tag-panel" data-id="">${ico('x')}</button></div>
+        <div class="pop-grid">${TAG_FILTERS().map(([k, l, list, blank, def]) => `<div class="fld"><label>${l}</label><select class="inp" data-f="${k}">${optList(list, f[k] || def || '', blank)}</select></div>`).join('')}</div>
+        <div class="pop-f"><button type="button" class="btn sm" data-act="tag-reset">${ico('undo')}Reset semua</button><button type="button" class="btn sm pri" data-act="tag-panel" data-id="">Tampilkan ${fmtN(rows.length)} tagihan</button></div></div>` : ''}</div>
+    <div class="pop-wrap"><button type="button" class="btn pop-btn ${f.t_panel === 'kolom' ? 'soft' : ''}" data-act="tag-panel" data-id="kolom" aria-expanded="${f.t_panel === 'kolom'}">${ico('columns')}Rincian nilai<span class="cnt-b muted-b">${vis.length}/${NILAI_COLS.length}</span></button>
+      ${f.t_panel === 'kolom' ? `<div class="pop pop-cols" role="dialog" aria-label="Tampilkan rincian nilai"><div class="pop-h"><b>Tampilkan rincian nilai</b><button type="button" class="btn ic sm" data-act="tag-panel" data-id="">${ico('x')}</button></div>
+        <div class="pop-list">${NILAI_COLS.map(([k, l]) => `<label class="chk"><input type="checkbox" data-act="tag-col" data-id="${k}" ${on.has(k) ? 'checked' : ''}> ${l}</label>`).join('')}
+        <label class="chk" style="opacity:.6"><input type="checkbox" checked disabled> Nilai Pembayaran (selalu tampil)</label></div>
+        <div class="pop-f"><button type="button" class="btn sm" data-act="tag-cols" data-id="none">Sembunyikan semua</button><button type="button" class="btn sm" data-act="tag-cols" data-id="all">Tampilkan semua</button></div></div>` : ''}</div>
+    <div class="grow"></div>
     ${w ? `${ioButtons('tagihan')}<button class="btn pri" data-act="tag-form">${ico('plus')}Input Tagihan</button>` : ''}
     <button class="btn" data-act="tag-export">${ico('excel')}Export Excel</button></div>
-  <div class="filters">
-    ${sel('t_st', [['aktif', 'Belum lunas (aktif)'], ['belum', 'Belum diajukan'], ['diajukan', 'Sudah diajukan'], ['lunas', 'Lunas'], ['batal', 'Dibatalkan'], ['semua', 'Semua status']])}
-    ${sel('t_pos', posisiList(), 'Semua posisi dokumen')}
-    ${sel('t_rek', d.rekanan.map(r => [r.id, r.nama_vendor]), 'Semua rekanan')}
-    ${sel('t_jenis', JENIS_TAGIHAN, 'Semua jenis')}
-    ${sel('t_kat', KATEGORI, 'Semua kategori')}
-    ${sel('t_jt', Object.entries(JT_LABEL).slice(0, 4), 'Semua jatuh tempo')}
-    ${sel('t_scan', [['ya', 'Sudah discan'], ['tidak', 'Belum discan']], 'Status scan')}
-    ${sel('t_kosong', [['no_po_sap', 'PO SAP belum diisi'], ['gr_ses', 'GR/SES belum diisi'], ['no_posting', 'No. Posting belum diisi'], ['nomor_faktur', 'Faktur belum diisi']], 'Kelengkapan data')}
-    ${sel('t_sort', [['baru', 'No. Tagihan (terbaru → terlama)'], ['inv', 'Invoice terbaru'], ['nilai', 'Nilai terbesar → terkecil'], ['jt', 'Jatuh tempo terdekat'], ['rek', 'Nama rekanan A–Z'], ['posisi', 'Paling lama di posisi']])}
-    ${Object.keys(f).some(k => k.startsWith('t_') && f[k]) || f.q_tag ? `<button class="btn sm" data-act="tag-reset">${ico('x')}Reset filter</button>` : ''}
-  </div>
+  ${act.length || f.q_tag ? `<div class="chips fchips">${act.map(([k, l, list]) => `<button type="button" class="chip fchip" data-act="tag-unf" data-id="${k}" title="Hapus filter">${l}: <b>${esc(labelOf(list, f[k]) || f[k])}</b> ${ico('x')}</button>`).join('')}
+    ${f.q_tag ? `<button type="button" class="chip fchip" data-act="tag-unf" data-id="q_tag">Cari: <b>${esc(f.q_tag)}</b> ${ico('x')}</button>` : ''}<button type="button" class="link" data-act="tag-reset">Hapus semua filter</button></div>` : ''}
   <div class="chips"><span class="chip">Jumlah: <b>${fmtN(rows.length)}</b></span><span class="chip">Nilai bruto: <b>${fmtRp(sum('nilai_bruto'))}</b></span>
     <span class="chip">PPN: <b>${fmtRp(sum('nilai_ppn'))}</b></span><span class="chip">PPh: <b>${fmtRp(sum('nilai_pph'))}</b></span><span class="chip">Nilai pembayaran: <b>${fmtRp(sum('nilai_pembayaran'))}</b></span>
     ${rows.some(t => t.mata_uang === 'USD') ? '<span class="chip">USD dihitung setara IDR</span>' : ''}</div>
   <div class="card"><div class="tbl-wrap"><table class="t" id="tbl-tag">
     <thead><tr>${w ? `<th><input type="checkbox" data-act="tag-all" ${allSel ? 'checked' : ''} aria-label="Pilih semua"></th>` : ''}<th>No.</th><th>Posisi Dokumen</th><th>Rekanan</th><th>No. Invoice</th><th>Tgl Invoice</th><th>Jenis</th><th>No. Kontrak</th>
-      <th class="r">Nilai Bruto</th><th class="r m-hide">Ptg. Uang Muka</th><th class="r m-hide">DPP</th><th class="r m-hide">Ptg. Retensi</th><th class="r m-hide">PPN</th><th class="r m-hide">PPh</th><th class="r m-hide">Ptg. Lainnya</th><th class="r">Nilai Pembayaran</th><th>Jatuh Tempo</th><th>Status</th><th class="stick-r"></th></tr></thead>
+      ${vis.map(([, l]) => `<th class="r">${l}</th>`).join('')}<th class="r">Nilai Pembayaran</th><th>Jatuh Tempo</th><th>Status</th><th class="stick-r"></th></tr></thead>
     <tbody>${rows.length ? slice('tag', rows).map(t => {
       const s = statusTagihan(t), dc = t.mata_uang === 'USD' ? 2 : 0, lama = t.posisi_sejak && t.status === 'belum_bayar' ? daysBetween(t.posisi_sejak, d.today) : null;
       return `<tr class="${S.sel.has(t.id) ? 'sel' : ''}">${w ? `<td><input type="checkbox" data-act="tag-sel" data-id="${t.id}" ${S.sel.has(t.id) ? 'checked' : ''} ${t.status === 'batal' ? 'disabled' : ''}></td>` : ''}
@@ -1501,8 +1548,7 @@ PAGES.tagihan = () => {
       <td class="nw">${w && t.status !== 'batal' ? `<button type="button" class="pos-btn" data-act="tag-pindah1" data-id="${t.id}" title="Klik untuk pindah posisi dokumen">${esc(t.posisi_dokumen || '-')}${ico('chev')}</button>` : `<span class="badge p">${esc(t.posisi_dokumen || '-')}</span>`}${lama != null ? `<div class="muted">${lama} hari</div>` : ''}${t.nomor_ordner ? `<div class="muted">Ordner ${esc(t.nomor_ordner)}</div>` : ''}</td>
       <td style="min-width:170px">${esc(rekNama(t.rekanan_id))}</td><td class="nw">${esc(t.nomor_invoice)}${t.no_digital_invoice ? `<div class="muted">${esc(t.no_digital_invoice)}</div>` : ''}</td>
       <td class="nw">${fmtTgl(t.tanggal_invoice)}</td><td class="nw">${esc(t.jenis)}</td><td class="nw">${esc(t.kontrak_id ? konNo(t.kontrak_id) : '-')}</td>
-      <td class="r">${fmtN(t.nilai_bruto, dc)}</td><td class="r">${fmtN(t.potongan_uang_muka, dc)}</td><td class="r">${fmtN(t.dpp, dc)}</td><td class="r">${fmtN(t.potongan_retensi, dc)}</td>
-      <td class="r">${fmtN(t.nilai_ppn, dc)}</td><td class="r">${fmtN(t.nilai_pph, dc)}<div class="muted">${t.jenis_pph !== 'Tanpa PPh' ? esc(t.jenis_pph) : ''}</div></td><td class="r">${fmtN(t.potongan_lainnya, dc)}</td>
+      ${vis.map(([k]) => cell(t, k, dc)).join('')}
       <td class="r strong">${fmtN(t.nilai_pembayaran, dc)}</td><td class="nw">${fmtTgl(t.tanggal_jatuh_tempo)}<div>${jtBadge(t)}</div></td>
       <td class="nw"><span class="badge ${s.c}">${s.l}</span>${t.status === 'sudah_bayar' ? `<div class="muted">${fmtTgl(t.tanggal_bayar)}</div>` : ''}${t.pengajuan_id && d.pengById[t.pengajuan_id] ? `<div class="muted">${esc(d.pengById[t.pengajuan_id].nomor)}</div>` : ''}</td>
       <td class="nw stick-r"><button class="btn sm" data-act="tag-menu" data-id="${t.id}" aria-label="Aksi">${ico('dots')}</button></td></tr>`;
@@ -1514,7 +1560,14 @@ PAGES.tagihan = () => {
     <button class="btn sm" data-act="tag-export-sel">${ico('excel')}Export terpilih</button>
     <button class="btn sm" data-act="tag-clear">${ico('x')}Batal pilih</button></div>` : ''}`;
 };
-ACTIONS['tag-reset'] = () => { for (const k of Object.keys(S.f)) if (k.startsWith('t_') || k === 'q_tag') delete S.f[k]; render(); };
+ACTIONS['tag-reset'] = () => { for (const k of Object.keys(S.f)) if ((k.startsWith('t_') && k !== 't_panel') || k === 'q_tag') delete S.f[k]; render(); };
+ACTIONS['tag-panel'] = v => { S.f.t_panel = S.f.t_panel === v ? '' : v; render(); };
+ACTIONS['tag-unf'] = k => { delete S.f[k]; render(); };
+ACTIONS['tag-col'] = (k, el) => { const on = new Set(colsOn()); el.checked ? on.add(k) : on.delete(k); store.set('tg_cols', NILAI_COLS.map(c => c[0]).filter(c => on.has(c))); render(); };
+ACTIONS['tag-cols'] = v => { store.set('tg_cols', v === 'all' ? NILAI_COLS.map(c => c[0]) : []); render(); };
+/* Tutup panel filter/kolom bila klik di luar panel */
+document.addEventListener('mousedown', e => { if (S.page === 'tagihan' && S.f.t_panel && !e.target.closest('.pop, .pop-btn, .modal-bg')) { S.f.t_panel = ''; render(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && S.f.t_panel && !$$('.modal-bg').length) { S.f.t_panel = ''; render(); } });
 ACTIONS['tag-sel'] = (id, el) => { el.checked ? S.sel.add(id) : S.sel.delete(id); render(); };
 ACTIONS['tag-all'] = (_, el) => { const rows = slice('tag', filteredTagihan()).filter(t => t.status !== 'batal'); if (el.checked) rows.forEach(t => S.sel.add(t.id)); else S.sel.clear(); render(); };
 ACTIONS['tag-clear'] = () => { S.sel.clear(); render(); };
