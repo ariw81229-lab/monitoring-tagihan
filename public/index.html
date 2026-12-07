@@ -243,6 +243,12 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
 .t tr.sel td{background:var(--p-soft)}
 .t td.r,.t th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .t td.nw{white-space:nowrap}
+.pos-btn{display:inline-flex;align-items:center;gap:4px;border:1px solid transparent;background:var(--p-soft);color:var(--p-ink);border-radius:20px;padding:3px 8px 3px 10px;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.pos-btn svg{width:13px;height:13px;opacity:.7}
+.pos-btn:hover{border-color:var(--p);background:var(--p-soft2);text-decoration:underline}
+.t .stick-r{position:sticky;right:0;background:var(--card);z-index:1;box-shadow:-6px 0 8px -6px rgba(0,0,0,.12)}
+.t th.stick-r{z-index:3;background:color-mix(in srgb,var(--p) 6%,var(--card))}
+.t tr.sel td.stick-r{background:var(--p-soft)}
 .t tfoot td{font-weight:800;background:var(--line2);position:sticky;bottom:0}
 .t .muted{color:var(--muted);font-size:12px}
 .t .strong{font-weight:700}
@@ -394,6 +400,7 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
   table.cardify td[data-label=""]:before,table.cardify td.x:before{display:none}
   table.cardify td.x{display:block;text-align:center}
   table.cardify td.m-hide{display:none}
+  table.cardify td.stick-r{position:static;box-shadow:none;background:none}
   table.cardify .cv{text-align:right;min-width:0}
   table.cardify .cv .muted{display:block}
   table.cardify td:first-child{border-bottom:1px dashed var(--line);padding-bottom:8px;margin-bottom:2px}
@@ -1486,19 +1493,19 @@ PAGES.tagihan = () => {
     ${rows.some(t => t.mata_uang === 'USD') ? '<span class="chip">USD dihitung setara IDR</span>' : ''}</div>
   <div class="card"><div class="tbl-wrap"><table class="t" id="tbl-tag">
     <thead><tr>${w ? `<th><input type="checkbox" data-act="tag-all" ${allSel ? 'checked' : ''} aria-label="Pilih semua"></th>` : ''}<th>No.</th><th>Posisi Dokumen</th><th>Rekanan</th><th>No. Invoice</th><th>Tgl Invoice</th><th>Jenis</th><th>No. Kontrak</th>
-      <th class="r">Nilai Bruto</th><th class="r m-hide">Ptg. Uang Muka</th><th class="r m-hide">DPP</th><th class="r m-hide">Ptg. Retensi</th><th class="r m-hide">PPN</th><th class="r m-hide">PPh</th><th class="r m-hide">Ptg. Lainnya</th><th class="r">Nilai Pembayaran</th><th>Jatuh Tempo</th><th>Status</th><th></th></tr></thead>
+      <th class="r">Nilai Bruto</th><th class="r m-hide">Ptg. Uang Muka</th><th class="r m-hide">DPP</th><th class="r m-hide">Ptg. Retensi</th><th class="r m-hide">PPN</th><th class="r m-hide">PPh</th><th class="r m-hide">Ptg. Lainnya</th><th class="r">Nilai Pembayaran</th><th>Jatuh Tempo</th><th>Status</th><th class="stick-r"></th></tr></thead>
     <tbody>${rows.length ? slice('tag', rows).map(t => {
       const s = statusTagihan(t), dc = t.mata_uang === 'USD' ? 2 : 0, lama = t.posisi_sejak && t.status === 'belum_bayar' ? daysBetween(t.posisi_sejak, d.today) : null;
       return `<tr class="${S.sel.has(t.id) ? 'sel' : ''}">${w ? `<td><input type="checkbox" data-act="tag-sel" data-id="${t.id}" ${S.sel.has(t.id) ? 'checked' : ''} ${t.status === 'batal' ? 'disabled' : ''}></td>` : ''}
       <td class="nw"><a href="#" class="strong" data-act="tag-view" data-id="${t.id}">${esc(t.nomor_tagihan)}</a><div class="muted">${esc(t.kategori)}${t.mata_uang === 'USD' ? ' · USD' : ''}</div></td>
-      <td class="nw"><span class="badge p">${esc(t.posisi_dokumen || '-')}</span>${lama != null ? `<div class="muted">${lama} hari</div>` : ''}${t.nomor_ordner ? `<div class="muted">Ordner ${esc(t.nomor_ordner)}</div>` : ''}</td>
+      <td class="nw">${w && t.status !== 'batal' ? `<button type="button" class="pos-btn" data-act="tag-pindah1" data-id="${t.id}" title="Klik untuk pindah posisi dokumen">${esc(t.posisi_dokumen || '-')}${ico('chev')}</button>` : `<span class="badge p">${esc(t.posisi_dokumen || '-')}</span>`}${lama != null ? `<div class="muted">${lama} hari</div>` : ''}${t.nomor_ordner ? `<div class="muted">Ordner ${esc(t.nomor_ordner)}</div>` : ''}</td>
       <td style="min-width:170px">${esc(rekNama(t.rekanan_id))}</td><td class="nw">${esc(t.nomor_invoice)}${t.no_digital_invoice ? `<div class="muted">${esc(t.no_digital_invoice)}</div>` : ''}</td>
       <td class="nw">${fmtTgl(t.tanggal_invoice)}</td><td class="nw">${esc(t.jenis)}</td><td class="nw">${esc(t.kontrak_id ? konNo(t.kontrak_id) : '-')}</td>
       <td class="r">${fmtN(t.nilai_bruto, dc)}</td><td class="r">${fmtN(t.potongan_uang_muka, dc)}</td><td class="r">${fmtN(t.dpp, dc)}</td><td class="r">${fmtN(t.potongan_retensi, dc)}</td>
       <td class="r">${fmtN(t.nilai_ppn, dc)}</td><td class="r">${fmtN(t.nilai_pph, dc)}<div class="muted">${t.jenis_pph !== 'Tanpa PPh' ? esc(t.jenis_pph) : ''}</div></td><td class="r">${fmtN(t.potongan_lainnya, dc)}</td>
       <td class="r strong">${fmtN(t.nilai_pembayaran, dc)}</td><td class="nw">${fmtTgl(t.tanggal_jatuh_tempo)}<div>${jtBadge(t)}</div></td>
       <td class="nw"><span class="badge ${s.c}">${s.l}</span>${t.status === 'sudah_bayar' ? `<div class="muted">${fmtTgl(t.tanggal_bayar)}</div>` : ''}${t.pengajuan_id && d.pengById[t.pengajuan_id] ? `<div class="muted">${esc(d.pengById[t.pengajuan_id].nomor)}</div>` : ''}</td>
-      <td class="nw"><button class="btn sm" data-act="tag-menu" data-id="${t.id}" aria-label="Aksi">${ico('dots')}</button></td></tr>`;
+      <td class="nw stick-r"><button class="btn sm" data-act="tag-menu" data-id="${t.id}" aria-label="Aksi">${ico('dots')}</button></td></tr>`;
     }).join('') : emptyRow(cols, d.tagihan.length ? 'Tidak ada tagihan yang cocok dengan filter.' : 'Belum ada tagihan. Klik <b>Input Tagihan</b> atau <b>Upload Excel</b>.')}</tbody></table>${moreBtn('tag', rows.length)}</div></div>
   ${w && S.sel.size ? `<div class="selbar"><b>${S.sel.size} tagihan dipilih</b>
     <button class="btn sm" data-act="tag-pindah">${ico('move')}Pindah Posisi</button>
@@ -1518,7 +1525,7 @@ ACTIONS['tag-menu'] = (id, btn) => {
   const t = S.d.tagById[id], w = can('tagihan');
   const items = [['tag-view', 'eye', 'Lihat detail'], ['tag-riwayat', 'history', 'Riwayat posisi dokumen']];
   if (w && t.status !== 'batal' && (t.status !== 'sudah_bayar' || can('admin'))) items.push(['tag-form', 'edit', 'Edit tagihan']);
-  if (w && t.status === 'belum_bayar') items.push(['tag-pindah1', 'move', 'Pindah posisi dokumen']);
+  if (w && t.status !== 'batal') items.push(['tag-pindah1', 'move', 'Pindah posisi dokumen']);
   items.push(['cetak-permohonan', 'print', 'Cetak Permohonan Pembayaran'], ['cetak-voucher', 'print', 'Cetak Payment Voucher']);
   if (w && t.status === 'belum_bayar') items.push(['tag-lunas1', 'check', 'Tandai lunas'], ['tag-batal', 'ban', 'Batalkan tagihan']);
   if (can('admin') && t.status === 'sudah_bayar') items.push(['tag-batal-lunas', 'undo', 'Batalkan status lunas']);
@@ -1528,7 +1535,7 @@ ACTIONS['tag-menu'] = (id, btn) => {
   dd.innerHTML = items.map(([a, i, l]) => `<button data-act="${a}" data-id="${id}" class="${a === 'tag-del' || a === 'tag-batal' ? 'danger' : ''}" style="${a === 'tag-del' || a === 'tag-batal' ? 'color:var(--bad)' : ''}">${ico(i)}${l}</button>`).join('');
   document.body.appendChild(dd);
   const r = btn.getBoundingClientRect();
-  dd.style.position = 'fixed'; dd.style.top = Math.min(r.bottom + 4, innerHeight - dd.offsetHeight - 8) + 'px'; dd.style.left = Math.max(8, r.right - dd.offsetWidth) + 'px';
+  dd.style.position = 'fixed'; dd.style.right = 'auto'; dd.style.top = Math.min(r.bottom + 4, innerHeight - dd.offsetHeight - 8) + 'px'; dd.style.left = Math.max(8, r.right - dd.offsetWidth) + 'px';
   setTimeout(() => {
     const close = () => { dd.remove(); removeEventListener('scroll', close, true); removeEventListener('resize', close); };
     document.addEventListener('click', close, { once: true }); addEventListener('scroll', close, true); addEventListener('resize', close);
@@ -1581,7 +1588,9 @@ ACTIONS['tag-form'] = id => {
     <div class="calc" id="t-calc"></div>
     <div class="sec-title" style="margin-top:16px">Dokumen</div>
     <div class="grid4">
-      ${id ? '' : `<div class="fld"><label>Posisi Dokumen Awal</label><select class="inp" name="posisi_dokumen">${optList(posisiList(), posisiList()[0])}</select></div>`}
+      ${id ? `<div class="fld"><label>Posisi Dokumen</label><select class="inp" id="t-pos">${optList(posisiList().includes(t.posisi_dokumen) ? posisiList() : [t.posisi_dokumen, ...posisiList()], t.posisi_dokumen)}</select></div>
+      <div class="fld span3 hidden" id="t-pos-cat-box"><label id="t-pos-cat-l">Catatan perpindahan (opsional)</label><input class="inp" id="t-pos-cat" placeholder="Mis. diserahkan untuk verifikasi pajak"></div>`
+      : `<div class="fld"><label>Posisi Dokumen Awal</label><select class="inp" name="posisi_dokumen">${optList(posisiList(), posisiList()[0])}</select></div>`}
       <div class="fld"><label>Nomor Ordner</label><input class="inp" name="nomor_ordner" value="${esc(t.nomor_ordner)}"></div>
       <div class="fld"><label>Tanggal Scan</label><input class="inp" type="date" name="tanggal_scan" value="${esc(t.tanggal_scan || '')}"></div>
       <div class="fld" style="justify-content:flex-end"><label class="chk" style="min-height:40px"><input type="checkbox" name="sudah_discan" ${t.sudah_discan ? 'checked' : ''}> Dokumen sudah discan</label></div>
@@ -1631,6 +1640,7 @@ ACTIONS['tag-form'] = id => {
   });
   $('#t-jpph', m).addEventListener('change', () => { const r = TARIF_PPH[$('#t-jpph', m).value]; if (r != null) $('#t-tpph', m).value = r; });
   $('#t-jt', m).addEventListener('input', () => { jtManual = true; });
+  if (id) $('#t-pos', m).addEventListener('change', () => { const v = $('#t-pos', m).value; $('#t-pos-cat-box', m).classList.toggle('hidden', v === t.posisi_dokumen); $('#t-pos-cat-l', m).textContent = /^revisi/i.test(v) ? 'Catatan Revisi (wajib)' : 'Catatan perpindahan (opsional)'; });
   $('#t-tgl', m).addEventListener('input', () => { jtManual = false; });
   $('#t-termin', m).addEventListener('input', () => { jtManual = false; });
   m.addEventListener('input', recalc); m.addEventListener('change', recalc); recalc();
@@ -1639,7 +1649,10 @@ ACTIONS['tag-form'] = id => {
     row.tarif_pph = num(row.tarif_pph); row.termin_hari = num(row.termin_hari);
     if (!row.kontrak_id) row.kontrak_id = null; else delete row.rekanan_id;
     if ($('#t-cur', m).value !== 'USD') delete row.kurs;
+    const pos = id && $('#t-pos', m).value !== t.posisi_dokumen ? $('#t-pos', m).value : null;
+    if (pos && /^revisi/i.test(pos) && !$('#t-pos-cat', m).value.trim()) throw new Error('Isi Catatan Revisi untuk memindahkan ke posisi Revisi.');
     const r = await api(id ? `/api/rows/tagihan/${id}` : '/api/rows/tagihan', { method: id ? 'PUT' : 'POST', body: { row } });
+    if (pos) await api('/api/tagihan/pindah', { method: 'POST', body: { ids: [id], ke: pos, catatan: $('#t-pos-cat', m).value } });
     m.close(); toast(id ? 'Perubahan disimpan.' : `Tagihan ${r.nomor} disimpan.`); await reload();
   });
 };
@@ -1663,7 +1676,7 @@ ACTIONS['tag-view'] = id => {
       ${[['Nilai Bruto', t.nilai_bruto], ['Potongan Uang Muka', -t.potongan_uang_muka], ['DPP', t.dpp], ['PPN', t.nilai_ppn], [`PPh ${t.jenis_pph !== 'Tanpa PPh' ? `(${t.jenis_pph} ${t.jenis_pph !== 'Input Manual' ? t.tarif_pph + '%' : ''})` : ''}`, -t.nilai_pph], ['Potongan Retensi', -t.potongan_retensi], ['Potongan Lainnya', -t.potongan_lainnya]]
         .map(([l, v]) => `<tr><td>${l}</td><td class="r">${fmtRp(v, cur)}</td></tr>`).join('')}
       <tr><td class="strong">Nilai Pembayaran</td><td class="r strong">${fmtRp(t.nilai_pembayaran, cur)}${cur === 'USD' ? `<div class="muted">≈ ${fmtRp(idr(t.nilai_pembayaran, t.kurs))} (kurs ${fmtN(t.kurs, 2)})</div>` : ''}</td></tr></tbody></table>`,
-    foot: `<button class="btn" data-act="tag-riwayat" data-id="${id}">${ico('history')}Riwayat posisi</button><button class="btn" data-act="cetak-permohonan" data-id="${id}">${ico('print')}Permohonan</button><button class="btn" data-act="cetak-voucher" data-id="${id}">${ico('print')}Voucher</button>${can('tagihan') && t.status !== 'batal' && (t.status !== 'sudah_bayar' || can('admin')) ? `<button class="btn pri" data-act="tag-form" data-id="${id}">${ico('edit')}Edit</button>` : ''}`,
+    foot: `${can('tagihan') && t.status !== 'batal' ? `<button class="btn" data-act="tag-pindah1" data-id="${id}">${ico('move')}Pindah posisi</button>` : ''}<button class="btn" data-act="tag-riwayat" data-id="${id}">${ico('history')}Riwayat posisi</button><button class="btn" data-act="cetak-permohonan" data-id="${id}">${ico('print')}Permohonan</button><button class="btn" data-act="cetak-voucher" data-id="${id}">${ico('print')}Voucher</button>${can('tagihan') && t.status !== 'batal' && (t.status !== 'sudah_bayar' || can('admin')) ? `<button class="btn pri" data-act="tag-form" data-id="${id}">${ico('edit')}Edit</button>` : ''}`,
   });
   $$('.modal-f [data-act]', m).forEach(b => b.addEventListener('click', () => m.close()));
 };
@@ -1681,15 +1694,21 @@ ACTIONS['tag-riwayat'] = async id => {
 };
 function dialogPindah(ids) {
   const list = posisiList();
+  const ts = ids.map(i => S.d.tagById[i]).filter(t => t && t.status !== 'batal');
+  if (!ts.length) return toast('Tagihan yang dibatalkan tidak bisa dipindah posisinya.', true);
+  ids = ts.map(t => t.id);
+  const kini = [...new Set(ts.map(t => t.posisi_dokumen))];
   const m = modal({
     title: `Pindah Posisi Dokumen (${ids.length} tagihan)`, body: `
-    <div class="fld"><label>Posisi Dokumen Baru</label><select class="inp" id="pd-ke">${optList(list, '', '— Pilih posisi —')}</select></div>
+    <div class="note">${ids.length === 1 ? `<b>${esc(ts[0].nomor_tagihan)}</b> · ${esc(rekNama(ts[0].rekanan_id))}<br>` : ''}Posisi sekarang: <b>${kini.map(esc).join(', ')}</b></div>
+    <div class="fld"><label>Posisi Dokumen Baru</label><select class="inp" id="pd-ke">${optList(list.filter(p => !(kini.length === 1 && p === kini[0])), '', '— Pilih posisi baru —')}</select></div>
     <div class="fld hidden" id="pd-ord-box"><label>Nomor Ordner</label><input class="inp" id="pd-ord"><span class="hint">Untuk dokumen yang disimpan ke arsip.</span></div>
     <div class="fld"><label id="pd-cat-l">Catatan (opsional)</label><textarea class="inp" id="pd-cat"></textarea></div>`,
     foot: `<button class="btn" data-close>Batal</button><button class="btn pri" id="sv">Pindahkan ${ids.length} tagihan</button>`,
   });
   $('#pd-ke', m).onchange = () => { const v = $('#pd-ke', m).value; $('#pd-ord-box', m).classList.toggle('hidden', !/arsip/i.test(v)); $('#pd-cat-l', m).textContent = /^revisi/i.test(v) ? 'Catatan Revisi (wajib)' : 'Catatan (opsional)'; };
   $('#sv', m).onclick = e => busy(e.currentTarget, async () => {
+    if (!$('#pd-ke', m).value) throw new Error('Pilih posisi dokumen yang baru.');
     const r = await api('/api/tagihan/pindah', { method: 'POST', body: { ids, ke: $('#pd-ke', m).value, catatan: $('#pd-cat', m).value, nomor_ordner: $('#pd-ord', m).value } });
     m.close(); S.sel.clear(); toast(`${r.jumlah} tagihan dipindahkan.`); await reload();
   });
