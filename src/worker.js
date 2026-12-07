@@ -6,7 +6,7 @@
    ===================================================================== */
 
 const SCHEMA_VERSION = 3;
-const SESSION_DAYS = 7;
+const SESSION_HOURS = 12; // sesi berakhir saat browser ditutup, paling lama 12 jam
 const MAX_TRY = 5;        // batas salah kata sandi per username
 const MAX_TRY_IP = 30;    // batas per alamat IP
 const LOCK_MIN = 15;      // menit terkunci
@@ -750,13 +750,12 @@ async function login(req, env) {
   if (!u || !(await verifyPassword(pw, u.pass))) { await noteFail(env, keys); fail(401, 'Username atau kata sandi salah.'); }
   const mustChange = u.must_change || LEMAH.includes(pw.toLowerCase()) ? 1 : 0;
   const tok = b64(crypto.getRandomValues(new Uint8Array(32))).replace(/[+/=]/g, c => ({ '+': '-', '/': '_', '=': '' }[c]));
-  const remember = body.remember !== false;
   await env.DB.batch([
-    env.DB.prepare(`INSERT INTO sessions (token, user_id, expires) VALUES (?,?,?)`).bind(await sha256(tok), u.id, Date.now() + (remember ? SESSION_DAYS * 864e5 : 12 * 3600e3)),
+    env.DB.prepare(`INSERT INTO sessions (token, user_id, expires) VALUES (?,?,?)`).bind(await sha256(tok), u.id, Date.now() + SESSION_HOURS * 3600e3),
     env.DB.prepare(`DELETE FROM login_attempts WHERE k=?`).bind('u:' + username),
     env.DB.prepare(`UPDATE users SET must_change=? WHERE id=?`).bind(mustChange, u.id),
     env.DB.prepare(`DELETE FROM sessions WHERE expires < ?`).bind(Date.now())]);
-  return json({ ok: true, user: { id: u.id, username: u.username, nama: u.nama, role: u.role, must_change: mustChange } }, 200, { 'set-cookie': cookie(req, tok, remember ? SESSION_DAYS * 86400 : null) });
+  return json({ ok: true, user: { id: u.id, username: u.username, nama: u.nama, role: u.role, must_change: mustChange } }, 200, { 'set-cookie': cookie(req, tok, null) });
 }
 
 /* ---------------- router ---------------- */

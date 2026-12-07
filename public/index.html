@@ -587,7 +587,7 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
       <div class="fld"><label for="lg-u">Username</label><div class="inp-ic"><span data-ico="user"></span><input class="inp" id="lg-u" name="username" autocomplete="username" required autocapitalize="none" spellcheck="false" placeholder="Masukkan username"></div></div>
       <div class="fld"><div class="lbl-row"><label for="lg-p">Kata sandi</label><button type="button" class="link" id="lg-forgot">Lupa kata sandi?</button></div>
         <div class="inp-ic"><span data-ico="lock"></span><input class="inp" id="lg-p" name="password" type="password" autocomplete="current-password" required placeholder="Masukkan kata sandi"><button type="button" class="eye" id="lg-eye" aria-label="Tampilkan kata sandi"><span data-ico="eye"></span></button></div></div>
-      <label class="chk" style="margin:2px 0 18px"><input type="checkbox" id="lg-r" checked> Ingat saya di perangkat ini</label>
+      <div style="height:6px"></div>
       <div id="lg-err" class="note bad hidden" role="alert"></div>
       <button class="btn pri block lg" id="lg-btn" type="submit">Masuk <span data-ico="arrow"></span></button>
       <div class="secure-note"><span data-ico="shield"></span>Koneksi terenkripsi · sesi aman</div>
@@ -991,8 +991,8 @@ $('#login-form').addEventListener('submit', async e => {
   await busy($('#lg-btn'), async () => {
     try {
       if (!$('#lg-u').value.trim() || !$('#lg-p').value) throw new Error('Isi username dan kata sandi.');
-      const r = await api('/api/login', { method: 'POST', body: { username: $('#lg-u').value, password: $('#lg-p').value, remember: $('#lg-r').checked } });
-      S.user = r.user; $('#lg-p').value = '';
+      const r = await api('/api/login', { method: 'POST', body: { username: $('#lg-u').value, password: $('#lg-p').value } });
+      S.user = r.user; $('#lg-p').value = ''; try { sessionStorage.setItem('tg_aktif', '1'); } catch { }
       if (r.user.must_change) return forcePassword();
       await startApp();
     } catch (x) { err.textContent = x.message; err.classList.remove('hidden'); }
@@ -2689,6 +2689,9 @@ function cetakRkd(id, cur) {
     const r = await api('/api/me');
     S.pub = r.settings || {}; paintLogos(S.pub);
     if (r.settings) { $('#lg-kso').textContent = `${r.settings.nama_kso} · ${r.settings.nama_proyek}`; $('#lg-proyek-pill').textContent = r.settings.nama_proyek; $('#lg-foot-txt').textContent = `${r.settings.nama_kso} · ${r.settings.nama_proyek_lengkap || r.settings.nama_proyek}`; }
+    /* Tab/browser baru (setelah ditutup) wajib login ulang */
+    let aktif = false; try { aktif = sessionStorage.getItem('tg_aktif') === '1'; } catch { }
+    if (r.user && !aktif) { await api('/api/logout', { method: 'POST' }).catch(() => { }); r.user = null; }
     if (r.user) { S.user = r.user; if (r.user.must_change) { showLogin(); forcePassword(); } else await startApp(); } else showLogin();
   } catch (e) {
     showLogin();

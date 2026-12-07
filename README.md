@@ -77,7 +77,7 @@ Klik ikon palet di pojok kanan atas (juga di halaman masuk): 10 pilihan warna, w
 - Database hanya bisa diakses lewat server yang memeriksa hak akses setiap permintaan. Permintaan dari situs lain ditolak.
 - Kata sandi disimpan terenkripsi satu arah (PBKDF2). Aturan sandi: minimal 8 karakter, berisi huruf dan angka, tidak mengandung username, bukan sandi umum.
 - **Wajib ganti kata sandi** saat pertama masuk, setelah direset admin, atau bila masih memakai sandi bawaan `admin123`.
-- Sesi login memakai cookie `__Host-` `HttpOnly` `Secure` `SameSite=Strict`, berlaku 7 hari (12 jam bila "Ingat saya" tidak dicentang).
+- Sesi login memakai cookie `__Host-` `HttpOnly` `Secure` `SameSite=Strict`, berakhir saat browser/tab ditutup (paling lama 12 jam).
 - Salah kata sandi 5 kali mengunci username selama 15 menit.
 
 Aktifkan verifikasi 2 langkah di GitHub dan Cloudflare, isi kontak admin di **Pengaturan** (dipakai di "Lupa kata sandi?"), dan export Excel secara berkala sebagai cadangan.
