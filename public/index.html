@@ -264,6 +264,11 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
 .pos-btn{display:inline-flex;align-items:center;gap:4px;border:1px solid transparent;background:var(--p-soft);color:var(--p-ink);border-radius:20px;padding:3px 8px 3px 10px;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap}
 .pos-btn svg{width:13px;height:13px;opacity:.7}
 .pos-btn:hover{border-color:var(--p);background:var(--p-soft2);text-decoration:underline}
+.t .stick-l{position:sticky;background:var(--card);z-index:1}
+.t th.stick-l{z-index:4;background:color-mix(in srgb,var(--p) 6%,var(--card))}
+.t tr:hover td.stick-l{background:color-mix(in srgb,var(--p) 4%,var(--card))}
+.t tr.sel td.stick-l{background:var(--p-soft)}
+.t .stick-l.last-l{box-shadow:8px 0 10px -8px rgba(16,24,40,.22);border-right:1px solid var(--line)}
 .t .stick-r{position:sticky;right:0;background:var(--card);z-index:1;box-shadow:-6px 0 8px -6px rgba(0,0,0,.12)}
 .t th.stick-r{z-index:3;background:color-mix(in srgb,var(--p) 6%,var(--card))}
 .t tr.sel td.stick-r{background:var(--p-soft)}
@@ -425,7 +430,7 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
   table.cardify td[data-label=""]:before,table.cardify td.x:before{display:none}
   table.cardify td.x{display:block;text-align:center}
   table.cardify td.m-hide{display:none}
-  table.cardify td.stick-r{position:static;box-shadow:none;background:none}
+  table.cardify td.stick-r,table.cardify td.stick-l{position:static;box-shadow:none;background:none;border-right:0}
   table.cardify .cv{text-align:right;min-width:0}
   table.cardify .cv .muted{display:block}
   table.cardify td:first-child{border-bottom:1px dashed var(--line);padding-bottom:8px;margin-bottom:2px}
@@ -1546,7 +1551,7 @@ PAGES.tagihan = () => {
       return `<tr class="${S.sel.has(t.id) ? 'sel' : ''}">${w ? `<td><input type="checkbox" data-act="tag-sel" data-id="${t.id}" ${S.sel.has(t.id) ? 'checked' : ''} ${t.status === 'batal' ? 'disabled' : ''}></td>` : ''}
       <td class="nw"><a href="#" class="strong" data-act="tag-view" data-id="${t.id}">${esc(t.nomor_tagihan)}</a><div class="muted">${esc(t.kategori)}${t.mata_uang === 'USD' ? ' · USD' : ''}</div></td>
       <td class="nw">${w && t.status !== 'batal' ? `<button type="button" class="pos-btn" data-act="tag-pindah1" data-id="${t.id}" title="Klik untuk pindah posisi dokumen">${esc(t.posisi_dokumen || '-')}${ico('chev')}</button>` : `<span class="badge p">${esc(t.posisi_dokumen || '-')}</span>`}${lama != null ? `<div class="muted">${lama} hari</div>` : ''}${t.nomor_ordner ? `<div class="muted">Ordner ${esc(t.nomor_ordner)}</div>` : ''}</td>
-      <td style="min-width:170px">${esc(rekNama(t.rekanan_id))}</td><td class="nw">${esc(t.nomor_invoice)}${t.no_digital_invoice ? `<div class="muted">${esc(t.no_digital_invoice)}</div>` : ''}</td>
+      <td style="min-width:150px;max-width:220px">${esc(rekNama(t.rekanan_id))}</td><td class="nw">${esc(t.nomor_invoice)}${t.no_digital_invoice ? `<div class="muted">${esc(t.no_digital_invoice)}</div>` : ''}</td>
       <td class="nw">${fmtTgl(t.tanggal_invoice)}</td><td class="nw">${esc(t.jenis)}</td><td class="nw">${esc(t.kontrak_id ? konNo(t.kontrak_id) : '-')}</td>
       ${vis.map(([k]) => cell(t, k, dc)).join('')}
       <td class="r strong">${fmtN(t.nilai_pembayaran, dc)}</td><td class="nw">${fmtTgl(t.tanggal_jatuh_tempo)}<div>${jtBadge(t)}</div></td>
@@ -1827,6 +1832,20 @@ ACTIONS['tag-ajukan'] = () => {
   $('#sv', m).onclick = e => go(e.currentTarget, false);
   $('#sv2', m).onclick = e => go(e.currentTarget, true);
 };
+
+/* Kolom kiri (No., Posisi, Rekanan, Invoice) tetap terlihat saat tabel digeser ke samping */
+function stickTagihan() {
+  const t = $('#tbl-tag'); if (!t || innerWidth <= 700) return;
+  const n = can('tagihan') ? 5 : 4, ths = [...t.tHead.rows[0].cells];
+  let left = 0;
+  for (let i = 0; i < n && i < ths.length; i++) {
+    const cells = [ths[i], ...[...t.tBodies[0].rows].filter(r => r.cells.length === ths.length).map(r => r.cells[i])];
+    for (const c of cells) { c.classList.add('stick-l'); c.classList.toggle('last-l', i === n - 1); c.style.left = left + 'px'; }
+    left += ths[i].getBoundingClientRect().width;
+  }
+}
+PAGES_AFTER.tagihan = () => { stickTagihan(); document.fonts?.ready.then(() => S.page === 'tagihan' && stickTagihan()); };
+addEventListener('resize', debounce(() => S.page === 'tagihan' && stickTagihan(), 150));
 
 /* Ekspor data tagihan */
 function tagihanRows(list) {
